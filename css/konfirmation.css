@@ -1,0 +1,156 @@
+/* Konfirmation site: new blocks on top of the shared wedding-page styles.
+   Brand: black #111, gold #c9a54a, emerald #006838, cream #fdfbf7 / #f3ede2. */
+.page-konfirmation { background: #fdfbf7; }
+
+/* shared section heads */
+.kd-head { max-width: 40em; margin-bottom: 40px; }
+.kd-head h2,
+.kd-day-intro h2,
+.kd-other h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(32px, 4.6vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+}
+.kd-sub { margin: 0; color: #444; font-size: 16px; line-height: 1.55; max-width: 36em; }
+.page-konfirmation .kicker { color: #8c7029; }
+.kd-eyebrow {
+  margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #8c7029;
+}
+.ph { color: #8c7029; }
+
+/* booking band */
+.kd-booking { background: #f3ede2; border-bottom: 1px solid rgba(17,17,17,0.08); }
+.kd-booking-inner {
+  max-width: 1120px; margin: 0 auto; padding: 36px 24px;
+  display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between;
+}
+.kd-booking h2 {
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+  font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em;
+}
+.kd-booking p { margin: 0; color: #444; font-size: 16px; line-height: 1.5; }
+.kd-booking .kd-booking-copy { max-width: 38em; }
+
+/* versus */
+.kd-versus { background: #fdfbf7; }
+.kd-versus-grid { display: grid; gap: 20px; }
+.kd-versus-card { border-radius: 20px; padding: 32px 30px 30px; position: relative; }
+.kd-versus-card h3 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 18px; }
+.kd-versus-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.kd-versus-card li { display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.45; }
+.kd-versus-card--muted { background: #f3ede2; color: #444; border: 1px solid #e7e0d4; }
+.kd-versus-card--muted h3 { color: #333; }
+.kd-versus-card--muted li { position: relative; padding-left: 18px; }
+.kd-versus-card--muted li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 8px; height: 1px; background: #8a8a8a; }
+.kd-typ { margin: -10px 0 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8a8a8a; }
+.kd-versus-card--main { background: #111; color: #fdfbf7; border: 1px solid #111; }
+.kd-versus-card--main li { font-weight: 500; }
+.kd-badge {
+  display: inline-block; margin-bottom: 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #111; background: #c9a54a; padding: 5px 10px; border-radius: 999px;
+}
+@media (min-width: 800px) {
+  .kd-versus-grid { grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: stretch; }
+}
+
+/* timeline */
+.kd-day { background: #f3ede2; }
+.kd-day-grid { display: grid; gap: 40px; align-items: start; }
+.kd-day-intro p { color: #333; font-size: 16px; line-height: 1.6; margin: 0 0 14px; max-width: 30em; }
+.kd-day-intro .kd-note { font-size: 14px; color: #555; margin-bottom: 26px; }
+.kd-timeline { list-style: none; margin: 0; padding: 0; counter-reset: kd-step; position: relative; }
+.kd-timeline::before {
+  content: ""; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 1px; background: rgba(201,165,74,0.7);
+}
+.kd-step { counter-increment: kd-step; position: relative; padding: 0 0 26px 62px; min-height: 40px; }
+.kd-step:last-child { padding-bottom: 0; }
+.kd-step::before {
+  content: counter(kd-step);
+  position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+  background: #111; color: #c9a54a; display: grid; place-items: center; font-size: 14px; font-weight: 700;
+}
+.kd-step--optional::before { background: #fdfbf7; border: 1px dashed #c9a54a; }
+.kd-time { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8c7029; margin-bottom: 2px; }
+.kd-time:empty { display: none; }
+.kd-step h3 { font-size: 20px; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 6px; padding-top: 2px; }
+.kd-step p { margin: 0; font-size: 15px; line-height: 1.55; color: #444; max-width: 34em; }
+html.hide-placeholders .kd-time { display: none; }
+html.hide-placeholders .kd-step h3 { padding-top: 9px; }
+@media (min-width: 900px) {
+  .kd-day-grid { grid-template-columns: 5fr 6fr; gap: 80px; }
+  .kd-day-intro { position: sticky; top: 40px; }
+}
+
+/* menu */
+.kd-menu { background: #fdfbf7; }
+.kd-courses { list-style: none; margin: 0 0 36px; padding: 0; display: grid; gap: 0; border-top: 1px solid #e7e0d4; }
+.kd-courses li { align-content: start; padding: 22px 0; border-bottom: 1px solid #e7e0d4; display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; row-gap: 4px; }
+.kd-course-num { grid-row: span 2; font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; color: #c9a54a; line-height: 1; padding-top: 2px; }
+.kd-courses h3 { font-size: 19px; letter-spacing: -0.02em; line-height: 1.25; }
+.kd-courses p { margin: 0; font-size: 15px; line-height: 1.5; color: #444; }
+.kd-ages { display: grid; gap: 16px; }
+.kd-age { background: #f3ede2; border: 1px solid #e7e0d4; border-radius: 18px; padding: 26px 26px 24px; }
+.kd-age h3 { font-size: 20px; letter-spacing: -0.02em; margin-bottom: 10px; }
+.kd-age p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; color: #333; }
+.kd-age--feature { background: #006838; border-color: #006838; color: #fdfbf7; }
+.kd-age--feature p { color: #eaf3ee; }
+@media (min-width: 800px) {
+  .kd-courses { grid-template-columns: repeat(4, 1fr); border-top: 0; gap: 28px; }
+  .kd-courses li { border: 0; border-top: 1px solid #111; padding: 18px 0 0; grid-template-columns: 1fr; align-content: start; }
+  .kd-course-num { grid-row: auto; margin-bottom: 10px; }
+  .kd-ages { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+/* other celebrations */
+.kd-other { background: #f3ede2; }
+.kd-other-grid { display: grid; gap: 36px; align-items: center; }
+.kd-other-photo { border-radius: 20px; overflow: hidden; background: #e7e0d4; }
+.kd-other-photo img { width: 100%; height: 100%; max-height: 560px; object-fit: cover; object-position: center 40%; }
+.kd-other-list { list-style: none; margin: 26px 0 28px; padding: 0; border-top: 1px solid rgba(17,17,17,0.15); }
+.kd-other-list li { padding: 16px 0; border-bottom: 1px solid rgba(17,17,17,0.15); }
+.kd-other-list h3 { font-size: 19px; letter-spacing: -0.02em; margin-bottom: 4px; }
+.kd-other-list p { margin: 0; font-size: 15px; color: #444; line-height: 1.5; }
+@media (min-width: 900px) { .kd-other-grid { grid-template-columns: 5fr 6fr; gap: 72px; } }
+
+/* FAQ: shares the .faq styles from style.css; small polish */
+.faq .faq-item:first-child { border-top: 1px solid #ececec; }
+.faq .faq-item button { font-weight: 600; font-size: 17px; }
+.faq .faq-item button:focus-visible { outline: 2px solid #c9a54a; outline-offset: 2px; }
+.faq h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+.faq .ph, .kd-other .ph { color: #8c7029; }
+
+.kd-ph-banner {
+  margin: 10px 0 0; padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  color: #6b5316; background: #f6edd2; border: 1px dashed #c9a54a; border-radius: 8px; max-width: 46em;
+}
+.cta-final .contact .ph { color: #e8d5a3; }
+.menu-num .ph { color: #8c7029; letter-spacing: 0.08em; }
+.kd-ph-photo { background: #f3ede2; }
+
+/* hero: chef at home, text left on the dark side */
+.hero-c .hero-bg img { object-position: 62% 40%; }
+.hero-c h1 { font-size: clamp(42px, 6.4vw, 80px); }
+.hero-c .lede { max-width: 30em; }
+.hero-c .hero-bg::after {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.18) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.4) 0%, transparent 32%, rgba(0,0,0,.5) 100%);
+}
+@media (max-width: 799px) { .hero-c .hero-bg img { object-position: 68% 30%; } }
+
+/* timeline case study: on the live host the chef/family/price cards are hidden,
+   so the mosaic and the timeline sit side by side instead of leaving holes. */
+@media (min-width: 800px) {
+  html.hide-placeholders.feat-casestudy .case-bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "mosaic menu";
+  }
+}
+.story-card-menu .menu-list h4 { font-size: 21px; }
+
+html.hide-placeholders .footer-col:not(:has(li:not([data-placeholder]):not([hidden]))) { display: none; }
+html.hide-placeholders .menu-num .ph { display: none; }
