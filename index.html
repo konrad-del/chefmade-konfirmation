@@ -16,11 +16,13 @@
   (the wedding page sent occasion=WD; this page sends none).
 -->
   <meta charset="utf-8">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Konfirmation med privat kok | Chefmade</title>
   <meta name="description" content="Konfirmation med privat kok. Kokken laver maden frisk i jeres køkken, mens familien er i kirke. 5,00 (Trustpilot).">
-  <!-- TODO: canonical, og:url and og:image once the host is decided -->
+  <link rel="canonical" href="https://konfirmation.chefmade.dk/">
+  <meta property="og:url" content="https://konfirmation.chefmade.dk/">
+  <meta property="og:image" content="https://konfirmation.chefmade.dk/assets/img/IMG_9750.webp">
+  <meta name="twitter:image" content="https://konfirmation.chefmade.dk/assets/img/IMG_9750.webp">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="da_DK">
   <meta property="og:title" content="Konfirmation med privat kok | Chefmade">
@@ -305,10 +307,10 @@
 
 <!-- PLACEHOLDER: wedding chefs/menus, replace with konfirmation picks.
      Chef data (Danish menus from Konrad's Dec 4 brief, German chefs from chefmade.de/private-dining/<region>) is
-     WEDDING data reused as a stand-in. Section and every card are data-placeholder, so the live guard hides them.
-     Wedding prices are NOT shown: cards show [Pris pr. person] / [Preis pro Person].
-     Odense chef 2 (Mikkel) is a gap until his menu and images arrive. See WEDDING_REGIONS in js/app.js. -->
-  <section class="region-chefs" id="region-chefs" data-feature="regionchefs" data-placeholder hidden aria-labelledby="region-chefs-title">
+     Real chef cards and region pills show on the live host. The stand-in banner,
+     Mikkel (no menu/images yet), and [Pris pr. person] / [Preis pro Person] stay data-placeholder.
+     See WEDDING_REGIONS in js/app.js. -->
+  <section class="region-chefs" id="region-chefs" data-feature="regionchefs" hidden aria-labelledby="region-chefs-title">
     <div class="region-chefs-inner">
       <div class="region-chefs-head">
         <h2 id="region-chefs-title">Vores yndlingskokke til konfirmation</h2>

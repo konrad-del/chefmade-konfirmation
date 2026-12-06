@@ -1188,11 +1188,11 @@
   }
 
   function chefCardHtml(chef, region) {
-    /* PLACEHOLDER: wedding chefs/menus, replace with konfirmation picks. Every card is a placeholder. */
-    var placeholder = true;
+    /* Real chefs show on the live host. Only a chef with placeholder: true
+       (no data yet, e.g. Mikkel) stays behind data-placeholder. */
     var missing = !chef || chef.placeholder === true;
     var name = (chef && chef.name) || "[Chef name]";
-    var attrs = 'class="region-chef-card" data-market="' + escapeHtml(region.market) + '"' + (placeholder ? " data-placeholder" : "");
+    var attrs = 'class="region-chef-card" data-market="' + escapeHtml(region.market) + '"' + (missing ? " data-placeholder" : "");
     var mediaHtml;
     var avatarHtml;
     if (missing || !chef.big) {
@@ -1219,7 +1219,7 @@
           '<p class="region-menu-name">' + escapeHtml((chef && chef.menuName) || "") + "</p>" +
           '<ul class="region-chef-courses">' + courses.map(chefCourseHtml).join("") + "</ul>" +
           /* The prices in the data are WEDDING prices: never rendered. */
-          '<p class="region-chef-price">' + (region.market === "de" ? "[Preis pro Person]" : "[Pris pr. person]") + "</p>" +
+          '<p class="region-chef-price" data-placeholder>' + (region.market === "de" ? "[Preis pro Person]" : "[Pris pr. person]") + "</p>" +
         "</div>" +
       "</article>"
     );
