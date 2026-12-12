@@ -6,9 +6,9 @@
  *
  *
  * HANDOFF
- * Submit builds a URL to https://chefmade.de/dinings/create and appends:
+ * Submit builds a URL to https://chefmade.dk/dinings/create and appends:
  *   - gclid, gbraid, wbraid, and utm_* captured from the landing URL
- *   - address (venue) and message — the only form fields /dinings/create
+ *   - address (venue) and message, the only form fields /dinings/create
  *     currently prefills from the query string (verified 20 Nov 2026)
  *   - occasion=WD, plus name, email, phone, date_time and adults so they
  *     are ready if Nuventure adds prefill later (they are ignored today)
@@ -20,7 +20,7 @@
  * gclid (and the other tracking keys) are written to localStorage on landing
  * under "chefmade_wedding_tracking" so they survive a later navigation or
  * a refresh without the original query string. That storage is origin-bound
- * and does not carry over to chefmade.de; the query string is the handoff.
+ * and does not carry over to chefmade.dk; the query string is the handoff.
  *
  * Submit navigates to the constructed /dinings/create URL. Tracking
  * params are captured into localStorage on landing so they survive
@@ -30,6 +30,12 @@
   "use strict";
 
   var CREATE_URL = "https://chefmade.dk/dinings/create";
+  /* English page (/en/): the build injects window.PAGE_I18N (Danish source string -> English).
+     The Danish page has no map, so tr() returns the string unchanged. Chef menus stay as written. */
+  var PAGE_I18N = window.PAGE_I18N || {};
+  function tr(s) {
+    return Object.prototype.hasOwnProperty.call(PAGE_I18N, s) ? PAGE_I18N[s] : s;
+  }
   var STORAGE_KEY = "chefmade_konfirmation_tracking";
   var TRACKING_KEYS = [
     "gclid",
@@ -41,6 +47,10 @@
     "utm_term",
     "utm_content"
   ];
+  /* gclid, gbraid, wbraid, utm_* and tw_* are kept (landing URL or localStorage) and passed on to /dinings/create. */
+  function isTrackingKey(key) {
+    return TRACKING_KEYS.indexOf(key) !== -1 || /^(utm_|tw_)[a-z0-9_]+$/i.test(key);
+  }
   var MIN_GUESTS = 20;
   var MAX_GUESTS = 150;
 
@@ -62,10 +72,8 @@
   };
   window.FEATURES = FEATURES;
 
-  /* Page is English-first. German strings are kept here so DE can be
-     restored later. The language toggle is a placeholder only - do not
-     wire a real switch until the DE/DA copy is signed off. Hidden via
-     FEATURES.langtoggle until then. */
+  /* Dead wedding-form strings, kept only to stay close to the wedding repo. The page
+     language is set by the static pages (/ Danish, /en/ English), see build_en.py. */
   var I18N = {
     en: {
       locale: "en-GB",
@@ -133,73 +141,6 @@
       casePricePer: "[€ / person]",
       casePriceLine: "[Guests] guests · [€ total]",
       casePriceNote: "[What’s included in the price]"
-    },
-    de: {
-      locale: "de-DE",
-      next: "Weiter",
-      submit: "Hochzeit anfragen",
-      guestsSuffix: " Gäste",
-      tastingYes: "Ja, bitte",
-      tastingNo: "Nein, danke",
-      playReviews: "Bewertungen abspielen",
-      pauseReviews: "Bewertungen pausieren",
-      extraOne: "1 Extra",
-      extraMany: "{n} Extras",
-      handoffDate: "Datum",
-      handoffVenue: "Ort",
-      handoffGuests: "Gäste",
-      handoffStyle: "Stil",
-      handoffTasting: "Tasting",
-      handoffName: "Name",
-      handoffEmail: "E-Mail",
-      handoffPhone: "Telefon",
-      includedKicker: "Was ist dabei?",
-      includedAlways1: "IMMER",
-      includedAlways2: "INKLUSIVE",
-      includedGuest1: "GÄSTE-",
-      includedGuest2: "LIEBLINGE",
-      includedVenue1: "RUND UM",
-      includedVenue2: "DIE LOCATION",
-      includedOptional: "Optional",
-      includedLearnMore: "Mehr erfahren",
-      includedConsultation: "Beratungsgespräch",
-      includedChefSelection: "Kochauswahl",
-      includedMenu: "Personalisiertes Menü",
-      includedTasting: "Tasting",
-      includedIngredients: "Beste Zutaten",
-      includedBackup: "Backup-Plan",
-      includedWine: "[Weinbegleitung]",
-      includedOyster: "[Austern-Station]",
-      includedLive: "[Live-Station]",
-      includedDessert: "[Dessert-Tisch]",
-      includedStaff: "[Service-Personal]",
-      includedTableware: "[Geschirr & Tischdeko]",
-      includedVenues: "[Premium-Locations]",
-      includedStyling: "[Event-Styling]",
-      includedPhoto: "[Eventfotografie]",
-      caseHeading: "Eine Hochzeit von A bis Z",
-      caseKicker: "[Hochzeitsname / Location]",
-      caseMenu: "Menü",
-      casePrice: "Preis",
-      casePerPerson: "pro Person",
-      caseGuests: "Gäste",
-      caseChefPhoto: "[Chef-Foto]",
-      caseChefName: "[Kochname]",
-      caseChefName2: "[Kochname 2]",
-      caseRestaurant: "[Restaurant-Hintergrund]",
-      caseCoupleNames: "[Namen des Paares]",
-      caseWeddingMeta: "[Hochzeitsort · Monat Jahr]",
-      caseQuote: "[Zitat]",
-      caseRating: "[Bewertung]",
-      caseCourse1: "[Gang 1]",
-      caseCourse2: "[Gang 2]",
-      caseCourse3: "[Gang 3]",
-      caseCourse4: "[Gang 4]",
-      caseCourse5: "[Gang 5]",
-      caseCourseDesc: "[Kurzbeschreibung]",
-      casePricePer: "[€ / Person]",
-      casePriceLine: "[Gäste] Gäste · [€ gesamt]",
-      casePriceNote: "[Was im Preis enthalten ist]"
     },
     da: {
       locale: "da-DK",
@@ -270,6 +211,8 @@
     }
   };
   var copy = I18N.en;
+  copy.playReviews = tr(copy.playReviews);
+  copy.pauseReviews = tr(copy.pauseReviews);
 
   var DEFAULT_GUESTS = 80;
 
@@ -305,9 +248,8 @@
     }
     var changed = false;
     var fresh = {};
-    TRACKING_KEYS.forEach(function (key) {
-      var val = params.get(key);
-      if (val) {
+    params.forEach(function (val, key) {
+      if (val && isTrackingKey(key)) {
         fresh[key] = val;
         changed = true;
       }
@@ -350,7 +292,7 @@
     if (state.guests) url.searchParams.set("adults", String(state.guests));
 
     var lines = [];
-    lines.push("Wedding enquiry from hochzeit.chefmade.de");
+    lines.push("Konfirmation enquiry from konfirmation.chefmade.dk");
     if (state.date) lines.push("Date: " + state.date);
     if (state.guests) lines.push("Guests: " + state.guests);
     if (state.style) lines.push("Style: " + state.style);
@@ -378,8 +320,8 @@
     qsa("a.js-create-link, a[href*='/dinings/create']").forEach(function (a) {
       try {
         var url = new URL(a.getAttribute("href"), "https://chefmade.dk");
-        TRACKING_KEYS.forEach(function (key) {
-          if (tracking[key]) url.searchParams.set(key, tracking[key]);
+        Object.keys(tracking).forEach(function (key) {
+          if (tracking[key] && isTrackingKey(key)) url.searchParams.set(key, tracking[key]);
         });
         /* TODO (CTO): confirm the occasion code for konfirmation; none is sent for now. */
         // Keep path + query; if the href was relative, rebuild against chefmade.dk
@@ -389,6 +331,15 @@
           a.setAttribute("href", url.pathname + url.search);
         }
       } catch (e) {}
+    });
+  }
+
+  /* The language switch keeps the query string and hash (gclid, utm_*, tw_*, region). */
+  function updateLangSwitch() {
+    qsa(".lang-switch a[hreflang]").forEach(function (a) {
+      var base = (a.getAttribute("data-base") || a.getAttribute("href") || "").split("?")[0].split("#")[0];
+      a.setAttribute("data-base", base);
+      a.setAttribute("href", base + window.location.search + window.location.hash);
     });
   }
 
@@ -465,23 +416,23 @@
     var styleEl = qs("#pv-style");
     var tastingEl = qs("#pv-tasting");
     if (dateEl) {
-      dateEl.textContent = formatDate(state.date) || "—";
+      dateEl.textContent = formatDate(state.date) || "-";
       dateEl.classList.toggle("is-empty", !state.date);
       dateEl.classList.toggle("gold", !!state.date);
     }
     if (locEl) {
-      locEl.textContent = state.location || "—";
+      locEl.textContent = state.location || "-";
       locEl.classList.toggle("is-empty", !state.location);
     }
     if (guestsEl) {
       guestsEl.textContent = state.guests + copy.guestsSuffix;
     }
     if (styleEl) {
-      styleEl.textContent = state.style || "—";
+      styleEl.textContent = state.style || "-";
       styleEl.classList.toggle("is-empty", !state.style);
     }
     if (tastingEl) {
-      tastingEl.textContent = tastingLabel(state.tasting) || "—";
+      tastingEl.textContent = tastingLabel(state.tasting) || "-";
       tastingEl.classList.toggle("is-empty", !state.tasting);
     }
     var extrasRow = qs("#pv-extras-row");
@@ -628,14 +579,14 @@
     var dialog = qs("#handoff-dialog");
     if (summary) {
       summary.innerHTML =
-        "<dt>" + copy.handoffDate + "</dt><dd>" + (formatDate(state.date) || "—") + "</dd>" +
-        "<dt>" + copy.handoffVenue + "</dt><dd>" + (state.location || "—") + "</dd>" +
+        "<dt>" + copy.handoffDate + "</dt><dd>" + (formatDate(state.date) || "-") + "</dd>" +
+        "<dt>" + copy.handoffVenue + "</dt><dd>" + (state.location || "-") + "</dd>" +
         "<dt>" + copy.handoffGuests + "</dt><dd>" + state.guests + "</dd>" +
-        "<dt>" + copy.handoffStyle + "</dt><dd>" + (state.style || "—") + "</dd>" +
-        "<dt>" + copy.handoffTasting + "</dt><dd>" + (tastingLabel(state.tasting) || "—") + "</dd>" +
-        "<dt>" + copy.handoffName + "</dt><dd>" + (state.name || "—") + "</dd>" +
-        "<dt>" + copy.handoffEmail + "</dt><dd>" + (state.email || "—") + "</dd>" +
-        "<dt>" + copy.handoffPhone + "</dt><dd>" + (state.phone || "—") + "</dd>";
+        "<dt>" + copy.handoffStyle + "</dt><dd>" + (state.style || "-") + "</dd>" +
+        "<dt>" + copy.handoffTasting + "</dt><dd>" + (tastingLabel(state.tasting) || "-") + "</dd>" +
+        "<dt>" + copy.handoffName + "</dt><dd>" + (state.name || "-") + "</dd>" +
+        "<dt>" + copy.handoffEmail + "</dt><dd>" + (state.email || "-") + "</dd>" +
+        "<dt>" + copy.handoffPhone + "</dt><dd>" + (state.phone || "-") + "</dd>";
     }
     if (urlEl) urlEl.textContent = url;
     window.location.assign(url);
@@ -669,7 +620,7 @@
     }
     if (params.get("demo") !== "1") return;
     state.date = "19.06.2027";
-    state.location = "Hamburg";
+    state.location = "Aarhus";
     state.guests = 80;
     state.style = "Seated dinner";
     state.tasting = "ja";
@@ -902,20 +853,17 @@
   }
 
 
-  /* Region list is data-driven so DE (or other) regions can be added later
-     without rewriting the markup. Ads can preselect a region with
+  /* Region list is data-driven so regions can be added later without rewriting the markup.
+     Danish regions only (the German regions were removed Dec 12). Ads can preselect a region with
      ?region=copenhagen|aarhus|aalborg|odense or #region-copenhagen etc.
      Unknown or missing values leave the generic hero title. */
-  var DEFAULT_HERO_TITLE = "Konfirmation med privat kok";
+  var DEFAULT_HERO_TITLE = tr("Konfirmation med privat kok");
   var CTA_URL = "https://chefmade.dk/dinings/create";
   /* Chefs per region. Real data only (Dec 4 brief): the Danish menus come
-     from Konrad in their original language; the German chefs are the ones
-     featured on the chefmade.de/private-dining/<region> pages, with the menu
-     name, courses and price as shown there. A chef with placeholder: true is
-     a gap in the content (no data yet): it stays behind data-placeholder, so
-     the live-hostname guard hides it. Each region carries a market ("dk" or
-     "de") for the window.MARKET switch. */
-  var CHEF_IMG = "assets/img/chefs/";
+     from Konrad in their original language (they stay Danish on /en/ too).
+     A chef with placeholder: true is a gap in the content (no data yet): it
+     stays behind data-placeholder, so the live-hostname guard hides it. */
+  var CHEF_IMG = (window.ASSET_BASE || "") + "assets/img/chefs/";
   var NIKLAS = {
     name: "Niklas",
     avatar: CHEF_IMG + "niklas-avatar.webp",
@@ -1014,128 +962,13 @@
           price: "[Pris]"
         }
       ]
-    },
-    {
-      id: "berlin",
-      market: "de",
-      name: "Berlin & Brandenburg",
-      chefs: [
-        {
-          name: "Matias Diaz Silva",
-          avatar: CHEF_IMG + "matias-avatar.webp",
-          big: CHEF_IMG + "matias-big.webp",
-          bigPos: "50% 15%",
-          alt: "Kokken Matias Diaz Silva tilbereder en hel fisk",
-          menuName: "EXPERIENCE KLEIN",
-          courses: [
-            ["INVOLTINI VOM ADLERFISCH", "Rocoto | Süßkartoffel | Koriander | Amalfi-Zitrone"],
-            ["KALBSFILET", "Huacatay | Polenta | Aji Amarillo"],
-            ["ERDBEERE", "Schokolade aus Perú | Disaronno Amaretto"]
-          ],
-          price: "ab 145 € pro Person"
-        }
-      ]
-    },
-    {
-      id: "hamburg",
-      market: "de",
-      name: "Hamburg & Norddeutschland",
-      chefs: [
-        {
-          name: "Flemming Borgwardt",
-          avatar: CHEF_IMG + "flemming-avatar.webp",
-          big: CHEF_IMG + "flemming-big.webp",
-          bigPos: "50% 20%",
-          alt: "Kokken Flemming Borgwardt river skal af en lime",
-          menuName: "Seasonal Menu – 5 Gänge",
-          courses: [
-            ["AMUSE-BOUCHE", "Confierte Forelle · Gurke · Buttermilch · Dillöl · Forellenrogen / Sauerteigbrot mit Salzbutter"],
-            ["LOUP DE MER CARPACCIO", "Buttermilch-Dill · Yuzu · Gurke · Avocado · Radieschen · Brotchip"],
-            ["HANDGEMACHTE PASTA", "Parmesan-Tortelli · Kürbis · Salbei · geröstete Kerne"],
-            ["BARBARIE-ENTE", "Entenbrust · Sellerie · Balsamico-Kirsche · Endivie · Entenjus"],
-            ["ZWETSCHGE", "Zwetschge · Sauerrahm · Mandel · Zimt · Zwetschgensorbet"]
-          ],
-          price: "ab 220 € pro Person"
-        }
-      ]
-    },
-    {
-      id: "munich",
-      market: "de",
-      name: "München & Oberbayern",
-      chefs: [
-        {
-          name: "Juli",
-          avatar: CHEF_IMG + "juli-avatar.webp",
-          big: CHEF_IMG + "juli-big.webp",
-          bigPos: "50% 30%",
-          alt: "Kokken Juli vender rejer i en pande",
-          menuName: "Eat Different. Gourmet Tasting Menü",
-          courses: [
-            ["Tuna Tartar", "mit Grapefruit Soja Sauce und Schalotten"],
-            ["Mini Auberginen Confit", "auf grünem Spiegel, Limette & Schnittlauchöl"],
-            ["Aromatische Entenbrust", "auf Belugalinsen und Blaubeer-Rotwein-Jus"],
-            ["Französische Galette", "gefüllt mit saisonalem Obst, Walnüssen & hausgemachtem Ziegenmilchkaramell"]
-          ],
-          price: "ab 170 € pro Person"
-        }
-      ]
-    },
-    {
-      id: "rhineland-ruhr",
-      market: "de",
-      name: "Rheinland & Ruhrgebiet",
-      chefs: [
-        {
-          name: "Jakob",
-          avatar: CHEF_IMG + "jakob-avatar.webp",
-          big: CHEF_IMG + "jakob-big.webp",
-          bigPos: "50% 25%",
-          alt: "Kokken Jakob anretter en ret i et køkken",
-          menuName: "Essenz des Herbstes",
-          courses: [
-            ["Gang 1", "Kräftige Consomé von Waldpilzen | Steinpilzraviolo | pochierte Royal | Gemüseperlen"],
-            ["Gang 2", "Konfiertes Filet vom Skrei | Blattspinat | knuspriges Kartoffelstroh | Schnittlauch Beurre Blanc"],
-            ["Gang 3", "Arrosierter Hirschkalbsrücken im Kräutermantel | Wacholderjus | Rotkraut | Rosenkohlblätter"],
-            ["Gang 4", "Knuspriger Filoteig | Mousse von dunkler Valrhona Schokolade | Zwetschgen Confit | Sauerrahmeis mit Thymian"]
-          ],
-          price: "ab 155 € pro Person"
-        }
-      ]
-    },
-    {
-      id: "rhine-main",
-      market: "de",
-      name: "Rhein-Main & Rhein-Neckar",
-      chefs: [
-        {
-          name: "Antoine",
-          avatar: CHEF_IMG + "antoine-avatar.webp",
-          big: CHEF_IMG + "antoine-big.webp",
-          bigPos: "50% 50%",
-          alt: "Hjemmelavet fyldt pasta i smørsauce med grøn asparges",
-          menuName: "Mediterrane Fine-Dining Reise",
-          courses: [
-            ["Vorspeise", "Oktopus-Kartoffel-Salat"],
-            ["Starter", "Hausgemachte Tortellini | Parmesan Sauce | Ricotta | Erbsen | Minze"],
-            ["Hauptspeise", "Entenbrust | Kirschsauce | Zucchini-Spaghetti | Püree"],
-            ["Dessert", "Antoines Tiramisu"]
-          ],
-          price: "ab 117 € pro Person"
-        }
-      ]
     }
   ];
   window.WEDDING_REGIONS = WEDDING_REGIONS;
 
-  /* Market switch: window.MARKET is "all" (default, both markets on one page),
-     "dk" or "de". It is set in the head script (?market= test hook; later by
-     hostname). Regions of the other market are skipped here and hidden in CSS. */
-  var MARKET = window.MARKET || "all";
-  var MARKET_LABELS = { dk: "Danmark", de: "Tyskland" };
-
+  /* Danish market only. */
   function inMarket(region) {
-    return MARKET === "all" || !region || region.market === MARKET;
+    return !region || region.market === "dk";
   }
 
   function firstRegionInMarket() {
@@ -1177,6 +1010,8 @@
 
   /* A course is either a string ("Snack: text", the label before the first
      colon is set in bold) or [label, text] for the German pages. */
+  function regionName(region) { return tr(region.name); }
+
   function chefCourseHtml(course) {
     if (Array.isArray(course)) {
       return "<li><strong>" + escapeHtml(course[0]) + "</strong> " + escapeHtml(course[1]) + "</li>";
@@ -1196,10 +1031,10 @@
     var mediaHtml;
     var avatarHtml;
     if (missing || !chef.big) {
-      mediaHtml = '<div class="region-chef-media is-empty"><span>[Chef photo]</span></div>';
+      mediaHtml = '<div class="region-chef-media is-empty"><span>' + escapeHtml(tr("[Chef photo]")) + '</span></div>';
     } else {
       mediaHtml =
-        '<div class="region-chef-media"><img src="' + escapeHtml(chef.big) + '" alt="' + escapeHtml(chef.alt || "") + '"' +
+        '<div class="region-chef-media"><img src="' + escapeHtml(chef.big) + '" alt="' + escapeHtml(tr(chef.alt || "")) + '"' +
         ' loading="lazy" style="object-position:' + escapeHtml(chef.bigPos || "50% 50%") + '"></div>';
     }
     if (missing || !chef.avatar) {
@@ -1219,7 +1054,7 @@
           '<p class="region-menu-name">' + escapeHtml((chef && chef.menuName) || "") + "</p>" +
           '<ul class="region-chef-courses">' + courses.map(chefCourseHtml).join("") + "</ul>" +
           /* The prices in the data are WEDDING prices: never rendered. */
-          '<p class="region-chef-price" data-placeholder>' + (region.market === "de" ? "[Preis pro Person]" : "[Pris pr. person]") + "</p>" +
+          '<p class="region-chef-price" data-placeholder>' + escapeHtml(tr("[Pris pr. person]")) + "</p>" +
         "</div>" +
       "</article>"
     );
@@ -1236,26 +1071,16 @@
 
     pills.innerHTML = "";
     panels.innerHTML = "";
-    var groups = {};
+    var row = document.createElement("div");
+    row.className = "region-pill-row";
+    row.setAttribute("role", "presentation");
+    var wrap = document.createElement("div");
+    wrap.className = "region-pill-group";
+    wrap.setAttribute("role", "presentation");
+    wrap.appendChild(row);
+    pills.appendChild(wrap);
+    var group = row;
     WEDDING_REGIONS.forEach(function (region, index) {
-      var group = groups[region.market];
-      if (!group) {
-        var wrap = document.createElement("div");
-        wrap.className = "region-pill-group";
-        wrap.setAttribute("data-market", region.market);
-        wrap.setAttribute("role", "presentation");
-        var label = document.createElement("span");
-        label.className = "region-pill-label";
-        label.setAttribute("aria-hidden", "true");
-        label.textContent = MARKET_LABELS[region.market] || region.market;
-        var row = document.createElement("div");
-        row.className = "region-pill-row";
-        row.setAttribute("role", "presentation");
-        wrap.appendChild(label);
-        wrap.appendChild(row);
-        pills.appendChild(wrap);
-        group = groups[region.market] = row;
-      }
       var pill = document.createElement("button");
       pill.type = "button";
       pill.className = "region-pill";
@@ -1263,7 +1088,7 @@
       pill.setAttribute("data-market", region.market);
       pill.setAttribute("role", "tab");
       pill.setAttribute("aria-controls", "region-panel-" + region.id);
-      pill.textContent = region.name;
+      pill.textContent = regionName(region);
       pill.addEventListener("click", function () {
         selectRegion(region.id, { titled: true, updateUrl: true, scroll: false });
       });
@@ -1284,7 +1109,7 @@
       panel.appendChild(track);
       var fallback = document.createElement("div");
       fallback.className = "region-fallback";
-      fallback.innerHTML = '<a class="btn btn-green" data-create href="' + CTA_URL + '">Send en forespørgsel</a>';
+      fallback.innerHTML = '<a class="btn btn-green" data-create href="' + CTA_URL + '">' + escapeHtml(tr("Send en forespørgsel")) + '</a>';
       panel.appendChild(fallback);
       panels.appendChild(panel);
     });
@@ -1308,16 +1133,17 @@
         }
       });
       if (title) {
-        title.textContent = "Vores yndlingskokke til konfirmation i " + region.name;
+        title.textContent = tr("Vores yndlingskokke til konfirmation i {region}").replace("{region}", regionName(region));
       }
       if (hero) {
-        hero.textContent = opts.titled ? "Konfirmation med privat kok i " + region.name : DEFAULT_HERO_TITLE;
+        hero.textContent = opts.titled ? tr("Konfirmation med privat kok i {region}").replace("{region}", regionName(region)) : DEFAULT_HERO_TITLE;
       }
       if (opts.updateUrl && window.history && window.history.replaceState) {
         try {
           var url = new URL(window.location.href);
           url.searchParams.set("region", region.id);
           window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+          updateLangSwitch();
         } catch (e) {}
       }
     }
@@ -1329,7 +1155,7 @@
     if (!initial.titled && title) {
       /* Default landing: show the first region's chefs, but keep a generic heading
          until a region is chosen or preselected by URL. */
-      title.textContent = "Vores yndlingskokke til konfirmation";
+      title.textContent = tr("Vores yndlingskokke til konfirmation");
     }
 
     window.addEventListener("hashchange", function () {
@@ -1386,6 +1212,7 @@
   function init() {
     captureTracking();
     applyGclidToCreateLinks();
+    updateLangSwitch();
     bindFaq();
     setGuests(state.guests, "silent");
     setStep(1);
@@ -1459,7 +1286,7 @@
         if (state.step < 3) {
           setStep(state.step + 1);
         } else {
-          // Hand off to https://chefmade.de/dinings/create
+          // Hand off to https://chefmade.dk/dinings/create
           showHandoffDialog();
         }
       });

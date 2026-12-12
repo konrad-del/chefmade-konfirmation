@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Confirmation with a Private Chef | Chefmade</title>
+<meta content="Confirmation with a private chef. The chef cooks fresh in your own kitchen while the family is at church. 5.00 (Trustpilot)." name="description"/>
+<link href="https://konfirmation.chefmade.dk/en/" rel="canonical"/>
+<link href="https://konfirmation.chefmade.dk/" hreflang="da" rel="alternate"/>
+<link href="https://konfirmation.chefmade.dk/en/" hreflang="en" rel="alternate"/>
+<link href="https://konfirmation.chefmade.dk/" hreflang="x-default" rel="alternate"/>
+<meta content="https://konfirmation.chefmade.dk/en/" property="og:url"/>
+<meta content="https://konfirmation.chefmade.dk/assets/img/IMG_9750.webp" property="og:image"/>
+<meta content="https://konfirmation.chefmade.dk/assets/img/IMG_9750.webp" name="twitter:image"/>
+<meta content="website" property="og:type"/>
+<meta content="en_GB" property="og:locale"/>
+<meta content="da_DK" property="og:locale:alternate"/>
+<meta content="Confirmation with a Private Chef | Chefmade" property="og:title"/>
+<meta content="Confirmation with a private chef. The chef cooks fresh in your own kitchen while the family is at church. 5.00 (Trustpilot)." property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Confirmation with a Private Chef | Chefmade" name="twitter:title"/>
+<meta content="Confirmation with a private chef. The chef cooks fresh in your own kitchen while the family is at church. 5.00 (Trustpilot)." name="twitter:description"/>
+<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="/css/style.css" rel="stylesheet"/>
+<link href="/css/inklusive-c.css" rel="stylesheet"/>
+<link href="/css/feedback-dec1.css" rel="stylesheet"/>
+<link as="image" fetchpriority="high" href="/assets/img/hero-konfirmation.webp" media="(min-width: 800px)" rel="preload"/>
+<link as="image" fetchpriority="high" href="/assets/img/hero-konfirmation-mobile.webp" media="(max-width: 799px)" rel="preload"/>
+<link href="/css/konfirmation.css" rel="stylesheet"/>
+<script>
+    // Source of truth for optional blocks. js/app.js reads the same object.
+    // Set a flag to true to reveal the matching [data-feature] block(s)
+    // once real copy is ready. Most defaults are off so placeholders never show.
+    // FEATURES.addonrows is on for staging only (optional extras; the add-on list is not approved yet).
+    // FEATURES.faq is on: the FAQ answers come from the research or are generic; unknowns are [placeholders].
+    // FEATURES.webinar stays off until a real webinar URL exists.
+    // FEATURES.regionchefs is on; placeholder chef cards stay hidden on live.
+    /* Danish market only: the German regions were removed (Dec 12). */
+    window.MARKET = "dk";
+    window.PAGE_LANG = "en";
+    window.ASSET_BASE = "/";
+    window.PAGE_I18N = {"Konfirmation med privat kok": "Confirmation with a private chef", "Konfirmation med privat kok i {region}": "Confirmation with a private chef in {region}", "Vores yndlingskokke til konfirmation": "Our favourite chefs for confirmation", "Vores yndlingskokke til konfirmation i {region}": "Our favourite chefs for confirmation in {region}", "Send en forespørgsel": "Send an enquiry", "København & Sjælland": "Copenhagen & Zealand", "Aarhus & Østjylland": "Aarhus & East Jutland", "Odense & Fyn": "Odense & Funen", "[Chef photo]": "[Chef photo]", "[Pris pr. person]": "[Price per person]", "Afspil anmeldelser": "Play reviews", "Pause anmeldelser": "Pause reviews", "En kok præsenterer menuen for gæster ved et langbord under et telt": "A chef presenting the menu to guests at a long table under a tent", "Østers på is med mignonette": "Oysters on ice with mignonette", "En anrettet hovedret med mikrourter og mørk sauce": "A plated main course with micro herbs and a dark sauce", "Kokken Mark anretter retter til en stor middag": "Chef Mark plating dishes for a large dinner"};
+    window.FEATURES = {
+      reviews: true,
+      pricing: false,
+      casestudy: true,
+      faq: true,
+      addons: false,
+      addonrows: true,
+      regionchefs: true,
+      webinar: false,
+      email: false,
+      langtoggle: true,
+      stagingPlaceholders: true
+    };
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        /* ?hostname=<LIVE_HOSTNAME> is a staging/test hook only.
+           It can force the live guard on; it cannot turn the guard off
+           on the real hostname. */
+        /* TODO: set to the real live host once it is decided. */
+        var LIVE_HOSTNAME = "konfirmation.chefmade.dk";
+        var live = location.hostname === LIVE_HOSTNAME
+          || q.get("hostname") === LIVE_HOSTNAME;
+        if (live) window.FEATURES.stagingPlaceholders = false;
+        if (live || !window.FEATURES.stagingPlaceholders) {
+          document.documentElement.classList.add("hide-placeholders");
+        }
+        document.documentElement.setAttribute("data-market-mode", window.MARKET);
+        var shot = q.get("shot");
+        if (shot !== null) document.documentElement.classList.add("shot");
+        if (shot === "form") document.documentElement.classList.add("shot-form");
+        if (shot === "inkl") document.documentElement.classList.add("shot-inkl");
+        if (shot === "reviews") document.documentElement.classList.add("shot-reviews");
+        if (shot === "top") document.documentElement.classList.add("shot-top", "shot-reviews");
+        if (shot === "full") document.documentElement.classList.add("shot-full");
+        if (shot === "case") {
+          document.documentElement.classList.add("shot-case", "feat-casestudy");
+          window.FEATURES.casestudy = true;
+        }
+        if (shot === "problem") document.documentElement.classList.add("shot-problem", "shot-reviews");
+      } catch (e) {}
+    })();
+  </script>
+<style>
+    /* Beat utility display rules so flagged blocks never flash. */
+    [data-feature][hidden],
+    [data-placeholder][hidden] { display: none !important; }
+    /* Live-hostname / stagingPlaceholders guard: never show bracketed
+       placeholder blocks on the live host, even if flags are left on. */
+    html.hide-placeholders [data-placeholder] { display: none !important; }
+    html.hide-placeholders .reviews-strip:not(:has(.review-card:not([data-placeholder]))) {
+      display: none !important;
+    }
+    /* Placeholder-only case study: hide the whole #einblicke section so
+       live visitors never see an empty cream band or a leftover mosaic. */
+    html.hide-placeholders #einblicke:not(:has(.story-card:not([data-placeholder]))) {
+      display: none !important;
+    }
+    html.hide-placeholders #region-chefs:not(:has(.region-chef-card:not([data-placeholder]))) {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="variant-c page-konfirmation">
+<header class="site-header">
+<div class="header-left">
+<a aria-label="Chefmade" class="logo" href="https://chefmade.dk" rel="noopener noreferrer" target="_blank">
+<img alt="chefmade" src="/assets/img/logo_white.svg"/>
+</a>
+</div>
+<nav aria-label="Language" class="lang-switch" data-feature="langtoggle" hidden="">
+<a href="/" hreflang="da" lang="da" title="Dansk">DA</a>
+<span aria-hidden="true" class="lang-sep">|</span>
+<a aria-current="page" class="is-active" href="/en/" hreflang="en" lang="en" title="English">EN</a>
+</nav>
+</header>
+<div class="hero-stack">
+<section class="hero-c" id="top">
+<div class="hero-bg">
+<picture>
+<source media="(max-width: 799px)" srcset="/assets/img/hero-konfirmation-mobile.webp"/>
+<img alt="A chef serving plated dishes to a family at a long wooden table" fetchpriority="high" height="1125" src="/assets/img/hero-konfirmation.webp" width="2000"/>
+</picture>
+</div>
+<div class="hero-copy">
+<div class="magazine-kicker">Confirmation · Chefmade</div>
+<h1 id="hero-title">Confirmation with a private chef</h1>
+<p class="lede">While the family is at church, the chef cooks in your own kitchen. When you get home, a menu built together with the confirmand is waiting, and you can sit at the table with your guests all day.</p>
+<div class="hero-cta">
+<a class="btn btn-green" data-create="" href="https://chefmade.dk/dinings/create">Send an enquiry</a>
+<a class="cta-secondary" data-feature="webinar" data-placeholder="" hidden="" href="[Webinar link]">Free webinar</a>
+<a class="hero-how" href="#how-it-works">How it works</a>
+</div>
+<a class="hero-tp" href="https://www.trustpilot.com/review/www.chefmade.dk" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true" class="tp-stars"><span></span><span></span><span></span><span></span><span></span></span>
+<span><strong>5.00</strong> (Trustpilot)</span>
+</a>
+</div>
+</section>
+
+<section aria-label="Reviews from customers" class="reviews-strip" data-feature="reviews" data-market="dk" data-placeholder="" hidden="">
+<div class="reviews-strip-inner">
+<div class="reviews-strip-head">
+<div class="reviews-head-main">
+<p class="reviews-kicker">What our customers say</p>
+<a class="reviews-trust" href="https://www.trustpilot.com/review/www.chefmade.dk" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true" class="tp-stars"><span></span><span></span><span></span><span></span><span></span></span>
+<span><strong>5.00</strong> (Trustpilot)</span>
+</a>
+</div>
+<button aria-label="Pause reviews" aria-pressed="false" class="reviews-toggle" type="button">
+<svg aria-hidden="true" class="icon-pause" focusable="false" height="16" viewbox="0 0 16 16" width="16"><rect height="12" rx="0.6" width="3.5" x="3" y="2"></rect><rect height="12" rx="0.6" width="3.5" x="9.5" y="2"></rect></svg>
+<svg aria-hidden="true" class="icon-play" focusable="false" height="16" viewbox="0 0 16 16" width="16"><path d="M4.5 2.4v11.2L13.2 8 4.5 2.4z"></path></svg>
+</button>
+</div>
+<div class="reviews-viewport">
+<div class="reviews-track">
+<div class="reviews-set">
+
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>Our chef made the dinner feel like us, not like a restaurant menu. Guests still talk about the pasta.</p></blockquote>
+<figcaption>
+<span>Marie &amp; Jonas</span>
+<span class="review-card-meta">Copenhagen</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>The tasting took all the worry out of it. On the day everything ran on time, and the kitchen was spotless when they left.</p></blockquote>
+<figcaption>
+<span>Emma &amp; Frederik</span>
+<span class="review-card-meta">Aarhus</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>We wanted a private villa dinner, not a banquet hall. Chefmade planned the menu and the timing with our planner.</p></blockquote>
+<figcaption>
+<span>Sophie &amp; Lukas</span>
+<span class="review-card-meta">Jutland</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>Allergies were handled quietly and well. Nobody felt singled out, and the food was a highlight of the wedding.</p></blockquote>
+<figcaption>
+<span>Ida &amp; Mathias</span>
+<span class="review-card-meta">Odense</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>From the first call we felt looked after. The service team carried the evening, so we could actually sit with our guests.</p></blockquote>
+<figcaption>
+<span>Anna &amp; Thomas</span>
+<span class="review-card-meta">Aalborg</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>A personal menu, cooked at our venue, and a backup plan we luckily did not need. We would do it this way again.</p></blockquote>
+<figcaption>
+<span>Laura &amp; Niels</span>
+<span class="review-card-meta">Zealand</span>
+</figcaption>
+</figure>
+</div>
+<div aria-hidden="true" class="reviews-set">
+
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>Our chef made the dinner feel like us, not like a restaurant menu. Guests still talk about the pasta.</p></blockquote>
+<figcaption>
+<span>Marie &amp; Jonas</span>
+<span class="review-card-meta">Copenhagen</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>The tasting took all the worry out of it. On the day everything ran on time, and the kitchen was spotless when they left.</p></blockquote>
+<figcaption>
+<span>Emma &amp; Frederik</span>
+<span class="review-card-meta">Aarhus</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>We wanted a private villa dinner, not a banquet hall. Chefmade planned the menu and the timing with our planner.</p></blockquote>
+<figcaption>
+<span>Sophie &amp; Lukas</span>
+<span class="review-card-meta">Jutland</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>Allergies were handled quietly and well. Nobody felt singled out, and the food was a highlight of the wedding.</p></blockquote>
+<figcaption>
+<span>Ida &amp; Mathias</span>
+<span class="review-card-meta">Odense</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>From the first call we felt looked after. The service team carried the evening, so we could actually sit with our guests.</p></blockquote>
+<figcaption>
+<span>Anna &amp; Thomas</span>
+<span class="review-card-meta">Aalborg</span>
+</figcaption>
+</figure>
+<figure class="review-card" data-placeholder="" tabindex="0">
+<div aria-hidden="true" class="review-card-stars"><span></span><span></span><span></span><span></span><span></span></div>
+<blockquote><p>A personal menu, cooked at our venue, and a backup plan we luckily did not need. We would do it this way again.</p></blockquote>
+<figcaption>
+<span>Laura &amp; Niels</span>
+<span class="review-card-meta">Zealand</span>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<section aria-labelledby="kd-booking-title" class="kd-booking" id="book-tidligt">
+<div class="kd-booking-inner">
+<div class="kd-booking-copy">
+<p class="kd-eyebrow">Spring confirmations</p>
+<h2 id="kd-booking-title">Book early for spring confirmations</h2>
+<p>Book as soon as the date at church is set. The weekends in April and May are popular.</p>
+</div>
+<a class="btn btn-dark" data-create="" href="https://chefmade.dk/dinings/create">Send an enquiry</a>
+</div>
+</section>
+
+<section aria-labelledby="region-chefs-title" class="region-chefs" data-feature="regionchefs" hidden="" id="region-chefs">
+<div class="region-chefs-inner">
+<div class="region-chefs-head">
+<h2 id="region-chefs-title">Our favourite chefs for confirmation</h2>
+<p class="region-chefs-sub">Hand-picked chefs for your confirmation.</p>
+<p class="kd-ph-banner" data-placeholder="">PLACEHOLDER: wedding chefs and wedding menus as stand-ins. To be replaced by chefs and menus for confirmation.</p>
+</div>
+<div aria-label="Choose a region" class="region-pills" role="tablist"></div>
+<div class="region-panels"></div>
+</div>
+</section>
+<section class="section" id="story">
+<div class="section-inner story-grid">
+<div>
+<h2 class="visually-hidden">Typical worries about food for the confirmation</h2>
+<ul class="qs">
+<li>Will everyone leave full and happy, from children to grandparents?</li>
+<li>Will the day run smoothly, from church to dessert?</li>
+<li>Will you be stuck in the kitchen while your guests are there?</li>
+<li>What about allergies?</li>
+</ul>
+</div>
+<div class="promise-card">
+<div class="kicker">The promise</div>
+<h2>The Chefmade promise</h2>
+<ul>
+<li><span aria-hidden="true" class="check"><svg viewbox="0 0 24 24"><path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span>One transparent price, no unpleasant surprises</li>
+<li><span aria-hidden="true" class="check"><svg viewbox="0 0 24 24"><path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span>A menu made for you and the confirmand</li>
+<li><span aria-hidden="true" class="check"><svg viewbox="0 0 24 24"><path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span>A chef in your kitchen, so you can stay at the table</li>
+<li><span aria-hidden="true" class="check"><svg viewbox="0 0 24 24"><path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span>A professional team and reliable organisation</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="kd-versus-title" class="section kd-versus" id="kok-eller-buffet">
+<div class="section-inner">
+<div class="kd-head">
+<div class="kicker">More than the food</div>
+<h2 id="kd-versus-title">Not a delivered buffet. A chef in your home.</h2>
+<p class="kd-sub">The confirmation is a day for the confirmand and the family. So you should not be standing in the kitchen.</p>
+</div>
+<div class="kd-versus-grid">
+<div class="kd-versus-card kd-versus-card--muted">
+<h3>Delivered buffet</h3>
+<p class="kd-typ">Typical</p>
+<ul>
+<li>The food arrives ready-made from outside</li>
+<li>You plate, reheat and clear up yourselves</li>
+<li>A ready-made package instead of a menu made for you</li>
+<li>The host is in the kitchen, not at the table</li>
+</ul>
+</div>
+<div class="kd-versus-card kd-versus-card--main">
+<div class="kd-badge">Chefmade</div>
+<h3>A chef cooks fresh at your home</h3>
+<ul>
+<li><span aria-hidden="true" class="check"><svg viewbox="0 0 24 24"><path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span>The chef cooks fresh in your kitchen</li>
+<li><span aria-hidden="true" class="check"><svg viewbox="0 0 24 24"><path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span>The menu is built together with the confirmand</li>
+<li><span aria-hidden="true" class="check"><svg viewbox="0 0 24 24"><path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span>Chef, ingredients and clean-up are included</li>
+<li><span aria-hidden="true" class="check"><svg viewbox="0 0 24 24"><path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span>You stay at the table with your guests</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="iv2-kicker" class="ed-dabei ed-dabei--page" id="dabei">
+<article class="iv2-included">
+<p class="iv2-kicker iv2-reveal" id="iv2-kicker" style="--iv2-delay: 0ms">What is included?</p>
+<div class="iv2-included-row">
+<header class="iv2-head iv2-reveal" style="--iv2-delay: 80ms">
+<h2>
+<span class="iv2-line">Always</span>
+<span class="iv2-line iv2-italic">included</span>
+</h2>
+</header>
+<div class="iv2-cards">
+<article class="iv2-card iv2-reveal" style="--iv2-delay: 140ms" tabindex="0">
+<div class="iv2-card-media">
+<img alt="A plated starter with herbs and flowers" src="/assets/img/beyond-figure02.webp" style="object-position: center 45%"/>
+<span class="iv2-badge"><svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3.2 8.2l3 3.2 6.6-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>Included</span>
+<span class="iv2-free-badge">Free &amp; non-binding</span>
+<div class="iv2-card-expl"><p>We get to know you and the confirmand and plan the day together with you.</p></div>
+</div>
+<div class="iv2-card-copy">
+<h3>Advice &amp; planning</h3>
+<a class="iv2-book" data-create="" href="https://chefmade.dk/dinings/create">Send an enquiry</a>
+</div>
+</article>
+<article class="iv2-card iv2-reveal" style="--iv2-delay: 200ms" tabindex="0">
+<div class="iv2-card-media">
+<img alt="A plate of medium-rare meat with sauce" src="/assets/img/beyond-figure04.webp" style="object-position: center center"/>
+<span class="iv2-badge"><svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3.2 8.2l3 3.2 6.6-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>Included</span>
+<div class="iv2-card-expl"><p>Not a standard menu, but yours. Planned together with the family and the confirmand, with the best ingredients and with allergies and dietary wishes taken into account.</p></div>
+</div>
+<div class="iv2-card-copy">
+<h3>Your menu</h3>
+</div>
+</article>
+<article class="iv2-card iv2-reveal" style="--iv2-delay: 260ms" tabindex="0">
+<div class="iv2-card-media">
+<img alt="A laid table with a burger in a pink box" src="/assets/img/trends-figure04.webp" style="object-position: center 40%"/>
+<span class="iv2-badge"><svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3.2 8.2l3 3.2 6.6-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>Included</span>
+<div class="iv2-card-expl"><p>Smaller portions for the youngest and dishes the teenagers will enjoy too.</p></div>
+</div>
+<div class="iv2-card-copy">
+<h3>Portions for children and teenagers</h3>
+</div>
+</article>
+<article class="iv2-card iv2-reveal" style="--iv2-delay: 320ms" tabindex="0">
+<div class="iv2-card-media">
+<img alt="A plated dish with a spoon and sauce" src="/assets/img/beyond-figure03.webp" style="object-position: center 40%"/>
+<span class="iv2-badge"><svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3.2 8.2l3 3.2 6.6-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>Included</span>
+<div class="iv2-card-expl"><p>The chef cooks in your kitchen while the family is at church. Experienced service carries the day, so you can stay at the table.</p></div>
+</div>
+<div class="iv2-card-copy">
+<h3>Chef &amp; professional service</h3>
+</div>
+</article>
+<article class="iv2-card iv2-reveal" style="--iv2-delay: 380ms" tabindex="0">
+<div class="iv2-card-media">
+<img alt="Service staff at an outdoor serving with a fire" src="/assets/img/trends-figure08.webp" style="object-position: center 55%"/>
+<span class="iv2-badge"><svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3.2 8.2l3 3.2 6.6-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>Included</span>
+<div class="iv2-card-expl"><p>Everything is planned, from shopping to cleaning up. The schedule for the day, the set-up in the kitchen and a clean kitchen when the chef leaves.</p></div>
+</div>
+<div class="iv2-card-copy">
+<h3>Logistics &amp; schedule</h3>
+</div>
+</article>
+<article class="iv2-card iv2-reveal iv2-card--backup" style="--iv2-delay: 440ms" tabindex="0">
+<div class="iv2-card-media">
+<svg aria-hidden="true" class="iv2-backup-mark" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" viewbox="0 0 48 48">
+<path d="M10 20.5v6c0 9.2 6.4 14.8 14 16.5 7.6-1.7 14-7.3 14-16.5v-6"></path>
+<path d="M8 20.5 24 14l16 6.5"></path>
+<path d="M24 22v10"></path>
+</svg>
+<span class="iv2-badge"><svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3.2 8.2l3 3.2 6.6-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>Included</span>
+<div class="iv2-card-expl"><p>If something happens, we have a solution.</p></div>
+</div>
+<div class="iv2-card-copy">
+<h3>Backup plan</h3>
+</div>
+</article>
+</div>
+</div>
+</article>
+
+<div class="iv2-addons" data-feature="addonrows" data-placeholder="" hidden="">
+<div class="iv2-divider iv2-reveal" style="--iv2-delay: 120ms">
+<span aria-hidden="true" class="iv2-rule"></span>
+<div class="iv2-divider-copy">
+<p class="iv2-divider-title">Make it yours</p>
+<p class="iv2-divider-sub">Optional extras, added to the menu on request</p>
+</div>
+<span aria-hidden="true" class="iv2-rule"></span>
+</div>
+<div class="iv2-optional">
+<div class="iv2-opt-group iv2-opt-group--fav">
+<div class="iv2-opt-copy">
+<h3 class="iv2-reveal" style="--iv2-delay: 0ms"><span class="iv2-opt-k">For</span> <em>the guests</em></h3>
+<div class="iv2-acc" data-addon-group="fav">
+<div class="addon-item iv2-reveal" style="--iv2-delay: 80ms">
+<button aria-expanded="false" class="addon-row" type="button">
+<svg aria-hidden="true" class="addon-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 32 32">
+<path d="M11 5h10l-1.6 10.5c-.4 2.6-2.6 4.3-5.4 4.3s-5-1.7-5.4-4.3L11 5z"></path>
+<path d="M16 19.8V27"></path>
+<path d="M12 27h8"></path>
+</svg>
+<span class="addon-row-name">Drinks with the meal</span>
+<span aria-hidden="true" class="addon-toggle">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+</span>
+</button>
+<div class="addon-panel" hidden="">
+<div class="addon-panel-inner">
+<p>Drinks chosen for your menu and poured during the meal.</p>
+</div>
+</div>
+</div>
+<div class="addon-item iv2-reveal" style="--iv2-delay: 140ms">
+<button aria-expanded="false" class="addon-row" type="button">
+<svg aria-hidden="true" class="addon-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 32 32">
+<ellipse cx="16" cy="18" rx="11" ry="7.5"></ellipse>
+<path d="M7 18c1.4-6 4.8-10 9-10s7.6 4 9 10"></path>
+<path d="M10 18c1-3.6 3.4-6 6-6s5 2.4 6 6"></path>
+</svg>
+<span class="addon-row-name">Welcome snacks</span>
+<span aria-hidden="true" class="addon-toggle">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+</span>
+</button>
+<div class="addon-panel" hidden="">
+<div class="addon-panel-inner">
+<p>Small bites for the guests to help themselves to when you come home from church.</p>
+</div>
+</div>
+</div>
+<div class="addon-item iv2-reveal" style="--iv2-delay: 200ms">
+<button aria-expanded="false" class="addon-row" type="button">
+<svg aria-hidden="true" class="addon-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 32 32">
+<path d="M6 21h20"></path>
+<path d="M8 21c0 3.4 3.6 5 8 5s8-1.6 8-5"></path>
+<path d="M26 21h3"></path>
+<path d="M13 12c0 3 2 4 3 6 1-2 3-3 3-6 0-2-1.4-3.5-3-3.5S13 10 13 12z"></path>
+<path d="M10.5 14.5c0 2 .8 3 1.6 4"></path>
+<path d="M21.5 14.5c0 2-.8 3-1.6 4"></path>
+</svg>
+<span class="addon-row-name">Late-night snack</span>
+<span aria-hidden="true" class="addon-toggle">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+</span>
+</button>
+<div class="addon-panel" hidden="">
+<div class="addon-panel-inner">
+<p>A small extra serving late in the evening for those who still have room.</p>
+</div>
+</div>
+</div>
+<div class="addon-item iv2-reveal" style="--iv2-delay: 260ms">
+<button aria-expanded="false" class="addon-row" type="button">
+<svg aria-hidden="true" class="addon-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 32 32">
+<path d="M11 16h10v4H11z"></path>
+<path d="M8 20h16v5H8z"></path>
+<path d="M7 25h18"></path>
+<path d="M16 16V11"></path>
+<circle cx="16" cy="10" r="1.3"></circle>
+</svg>
+<span class="addon-row-name">Dessert or cake</span>
+<span aria-hidden="true" class="addon-toggle">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+</span>
+</button>
+<div class="addon-panel" hidden="">
+<div class="addon-panel-inner">
+<p>A selection of cakes and sweets that guests can help themselves to.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figure class="iv2-opt-media">
+<img alt="A chef serving a dessert on a tray with smoke" src="/assets/img/trends-figure06.webp"/>
+</figure>
+</div>
+<div class="iv2-opt-group iv2-opt-group--venue">
+<figure class="iv2-opt-media">
+<img alt="A set food table with fruit, vegetables and flowers" src="/assets/img/trends-figure01.webp"/>
+</figure>
+<div class="iv2-opt-copy">
+<h3 class="iv2-reveal" style="--iv2-delay: 0ms"><span class="iv2-opt-k">Around</span> <em>the party</em></h3>
+<div class="iv2-acc" data-addon-group="venue">
+<div class="addon-item iv2-reveal" style="--iv2-delay: 80ms">
+<button aria-expanded="false" class="addon-row" type="button">
+<svg aria-hidden="true" class="addon-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 32 32">
+<circle cx="16" cy="11" r="4"></circle>
+<path d="M7 26c1.4-5.2 4.8-8 9-8s7.6 2.8 9 8"></path>
+</svg>
+<span class="addon-row-name">Serving staff</span>
+<span aria-hidden="true" class="addon-toggle">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+</span>
+</button>
+<div class="addon-panel" hidden="">
+<div class="addon-panel-inner">
+<p>Extra staff to welcome guests, pour drinks and clear the table, useful at a bigger party.</p>
+</div>
+</div>
+</div>
+<div class="addon-item iv2-reveal" style="--iv2-delay: 140ms">
+<button aria-expanded="false" class="addon-row" type="button">
+<svg aria-hidden="true" class="addon-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 32 32">
+<circle cx="20.5" cy="16" r="6.5"></circle>
+<circle cx="20.5" cy="16" r="2.4"></circle>
+<path d="M7 6.5v8.5"></path>
+<path d="M5.4 6.5v5"></path>
+<path d="M8.6 6.5v5"></path>
+<path d="M7 15v11"></path>
+</svg>
+<span class="addon-row-name">A separate children's menu</span>
+<span aria-hidden="true" class="addon-toggle">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+</span>
+</button>
+<div class="addon-panel" hidden="">
+<div class="addon-panel-inner">
+<p>A separate menu for the youngest guests, planned together with the rest of the menu.</p>
+</div>
+</div>
+</div>
+<div class="addon-item iv2-reveal" style="--iv2-delay: 200ms">
+<button aria-expanded="false" class="addon-row" type="button">
+<svg aria-hidden="true" class="addon-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 32 32">
+<path d="M6 24V13l10-6 10 6v11"></path>
+<path d="M13 24v-7h6v7"></path>
+</svg>
+<span class="addon-row-name">Service &amp; table setting</span>
+<span aria-hidden="true" class="addon-toggle">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+</span>
+</button>
+<div class="addon-panel" hidden="">
+<div class="addon-panel-inner">
+<p>A wider selection of glasses, tablecloths and table decorations, chosen for your home and the menu.</p>
+</div>
+</div>
+</div>
+<div class="addon-item iv2-reveal" style="--iv2-delay: 260ms">
+<button aria-expanded="false" class="addon-row" type="button">
+<svg aria-hidden="true" class="addon-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 32 32">
+<circle cx="16" cy="13" r="2"></circle>
+<path d="M16 11c0-3 2.2-5 4.2-5 0 3-2.2 5-4.2 5z"></path>
+<path d="M16 11c0-3-2.2-5-4.2-5 0 3 2.2 5 4.2 5z"></path>
+<path d="M17.6 14.4c2.2-1.2 5.2-.4 6.2 1.6-2.2 1.2-5.2.4-6.2-1.6z"></path>
+<path d="M14.4 14.4c-2.2-1.2-5.2-.4-6.2 1.6 2.2 1.2 5.2.4 6.2-1.6z"></path>
+<path d="M16 15v7"></path>
+<path d="M16 20c-3 1-4.5 4-4.5 4"></path>
+</svg>
+<span class="addon-row-name">Table decorations</span>
+<span aria-hidden="true" class="addon-toggle">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+</span>
+</button>
+<div class="addon-panel" hidden="">
+<div class="addon-panel-inner">
+<p>Decorations for the tables and the room, planned together with the menu, so the dinner and the setting go together.</p>
+</div>
+</div>
+</div>
+<div class="addon-item iv2-reveal" style="--iv2-delay: 320ms">
+<button aria-expanded="false" class="addon-row" type="button">
+<svg aria-hidden="true" class="addon-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 32 32">
+<path d="M8 12h3l1.4-2.2A2 2 0 0 1 14.1 9h3.8a2 2 0 0 1 1.7.8L21 12h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"></path>
+<circle cx="16" cy="18" r="3.2"></circle>
+</svg>
+<span class="addon-row-name">Photographer</span>
+<span aria-hidden="true" class="addon-toggle">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+</span>
+</button>
+<div class="addon-panel" hidden="">
+<div class="addon-panel-inner">
+<p>A photographer who captures the dinner and the day with your guests.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="cta-mid" id="cta-included">
+<h2>Tell us about your confirmation</h2>
+<p class="cta-band-note">The date, place and number of guests are enough to get started.</p>
+<div class="cta-pair">
+<a class="btn btn-green" data-create="" href="https://chefmade.dk/dinings/create">Send an enquiry</a>
+<a class="cta-secondary" data-feature="webinar" data-placeholder="" hidden="" href="[Webinar link]">Free webinar</a>
+</div>
+<p class="cta-trust"><strong>5.00</strong> (Trustpilot)</p>
+</div>
+<section class="price-band" data-feature="pricing" hidden="" id="preis">
+<div class="kicker">Price &amp; number of guests</div>
+<div class="price-line"><span>from <span class="ph">[X]</span> DKK per person</span><span class="dot">·</span><span><span class="ph">[antal]</span> guests</span></div>
+<p class="note">One transparent price, no unpleasant surprises.</p>
+</section>
+<section class="section" data-feature="casestudy" data-market="dk" hidden="" id="einblicke">
+<div class="section-inner">
+<div class="sec-head case-study-head" data-feature="casestudy">
+<div class="kicker">The confirmation day</div>
+<h2>The confirmation day, from church to dessert</h2>
+<p class="case-study-intro">This is how the day can unfold when the chef cooks at your home while the family is at church.</p>
+</div>
+<div class="case-bento">
+<div class="photo-grid" style="--ed-delay: 0ms">
+<div class="tile tile-lg"><img alt="A chef preparing food in a private kitchen while guests sit at the table behind" src="/assets/img/IMG_9750.webp"/></div>
+<div class="tile"><img alt="A plated dish with a spoon and sauce" src="/assets/img/beyond-figure03.webp"/></div>
+<div class="tile"><img alt="A chef serving a dessert on a tray with smoke" src="/assets/img/trends-figure06.webp"/></div>
+<div class="tile"><img alt="A laid table with a burger in a pink box" src="/assets/img/trends-figure04.webp"/></div>
+<div class="tile"><img alt="A plated starter on a floral plate" src="/assets/img/beyond-figure01.webp"/></div>
+</div>
+
+<article class="story-card story-card-chef" data-feature="casestudy" data-placeholder="" style="--ed-delay: 120ms">
+<div class="chef-people">
+<div class="chef-person">
+<div aria-label="Placeholder for the chef's photo" class="chef-photo-slot">
+<span class="ph">[Chef photo]</span>
+</div>
+<div class="chef-copy">
+<h3 class="ph">[Chef's name]</h3>
+<p class="chef-resto">
+<span class="ph">[Chef's background]</span>
+
+<span aria-hidden="true" class="michelin-badge" data-michelin="false" hidden="" title="Michelin star">
+</span>
+</p>
+</div>
+</div>
+</div>
+</article>
+
+<article class="story-card story-card-couple" data-feature="casestudy" data-placeholder="" style="--ed-delay: 240ms">
+<h3 class="ph">[Family name]</h3>
+<p class="couple-meta"><span class="ph">[Venue, town]</span> <span class="ph">[Month Year]</span></p>
+<blockquote class="couple-quote">
+<p class="ph">[Quote]</p>
+</blockquote>
+<div class="couple-rating">
+<span aria-hidden="true" class="tp-stars"><span></span><span></span><span></span><span></span><span></span></span>
+<span class="ph">[Rating]</span>
+</div>
+</article>
+<article class="story-card story-card-menu" data-feature="casestudy" style="--ed-delay: 360ms">
+<h3 class="menu-kicker">The confirmation day</h3>
+<ol class="menu-list">
+<li>
+<span class="menu-num">01 <span class="ph" data-placeholder="">· [time]</span></span>
+<h4>The chef arrives and gets ready</h4>
+<p>The chef gets started in your kitchen while the family is at the confirmation service in church.</p>
+</li>
+<li>
+<span class="menu-num">02 <span class="ph" data-placeholder="">· [time]</span></span>
+<h4>Welcome home</h4>
+<p>The guests arrive and you welcome them with snacks while the chef finishes the last preparations.</p>
+</li>
+<li>
+<span class="menu-num">03 <span class="ph" data-placeholder="">· [time]</span></span>
+<h4>Dinner is served</h4>
+<p>Starter, main course and dessert are served freshly made from your own kitchen.</p>
+</li>
+<li>
+<span class="menu-num">04 <span class="ph" data-placeholder="">· [time]</span></span>
+<h4>Speeches, songs and gifts</h4>
+<p>You stay at the table with your guests. The confirmand is the centre of attention.</p>
+</li>
+<li>
+<span class="menu-num">05 <span class="ph" data-placeholder="">· [time]</span></span>
+<h4>The chef cleans up</h4>
+<p>The chef cleans up the kitchen so you can stay with your guests.</p>
+</li>
+<li data-placeholder="">
+<span class="menu-num">06 <span class="ph">· [time]</span></span>
+<h4>[Optional: late-night snack]</h4>
+<p>[Confirm with Konrad whether a late-night snack can be offered and how to describe it.]</p>
+</li>
+</ol>
+<p class="menu-closing">The times are agreed based on your programme at church and at home.</p>
+</article>
+
+<article class="story-card story-card-price" data-feature="casestudy" data-placeholder="" style="--ed-delay: 480ms">
+<h3 class="price-kicker">Price</h3>
+<p class="price-hero ph">[Price per person]</p>
+<p class="price-line">[Number] guests · [Total price]</p>
+<p class="price-note">[Included in the price: to be confirmed by Konrad]</p>
+</article>
+</div>
+</div>
+</section>
+<div class="cta-mid" data-market="dk" id="cta-casestudy">
+<h2>Plan the confirmation day with us</h2>
+<p class="cta-band-note">Menu, schedule and chef are planned together with you.</p>
+<div class="cta-pair">
+<a class="btn btn-green" data-create="" href="https://chefmade.dk/dinings/create">Send an enquiry</a>
+<a class="cta-secondary" data-feature="webinar" data-placeholder="" hidden="" href="[Webinar link]">Free webinar</a>
+</div>
+<p class="cta-trust"><strong>5.00</strong> (Trustpilot)</p>
+</div>
+<div class="features-band">
+<ul class="features">
+<li>
+<span class="feature-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M8 4h8l-1.15 8.1A3.9 3.9 0 0 1 12 16a3.9 3.9 0 0 1-2.85-3.9L8 4z"></path><path d="M12 16v4M9.5 20h5"></path><path d="M4 18h16"></path></svg></span>
+<h3>A personal menu for all ages</h3>
+<p>No ready-made standard menu. We build yours, so the confirmand, the grandparents and the youngest guests are all happy.</p>
+</li>
+<li>
+<span class="feature-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M12 3l8 3v6c0 5.2-3.4 8.8-8 10-4.6-1.2-8-4.8-8-10V6l8-3z"></path><path d="M9 12l2.2 2.2L15.5 10"></path><circle cx="12" cy="12" opacity="0" r="8"></circle><path d="M8 21h8"></path></svg></span>
+<h3>Peace in the kitchen, even with allergies and the unexpected</h3>
+<p>We take care of planning, shopping, allergies and logistics. Should anything unexpected happen, we have a solution ready. You celebrate. That is all.</p>
+</li>
+<li>
+<span class="feature-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M4 8h12a3 3 0 0 1 3 3v1H7a3 3 0 0 0-3 3V8z"></path><path d="M19 12v4a3 3 0 0 1-3 3H5"></path><path d="M8 8V6a2 2 0 0 1 2-2h2"></path></svg></span>
+<h3>One transparent price</h3>
+<p>Quality without compromise, and we get the most out of every budget. One transparent price, no unpleasant surprises.</p>
+</li>
+</ul>
+</div>
+<section class="section process" id="how-it-works">
+<div class="section-inner">
+<div class="sec-head">
+<div class="kicker">How it works</div>
+<h2>Your confirmation in three steps</h2>
+</div>
+<div class="flow">
+<div class="flow-step">
+<div class="flow-num">01</div>
+<h3>Enquiry</h3>
+<p>Tell us about the confirmation. We plan the menu and the day together with you.</p>
+</div>
+<div class="flow-step">
+<div class="flow-num">02</div>
+<h3>The menu</h3>
+<p>We build the menu together with the family and the confirmand, with portions for both children and teenagers.</p>
+</div>
+<div class="flow-step">
+<div class="flow-num">03</div>
+<h3>The confirmation day</h3>
+<p>The chef takes care of the kitchen and the service. You celebrate.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="kd-other-title" class="section kd-other" id="andre-fester">
+<div class="section-inner kd-other-grid">
+<div class="kd-other-photo">
+
+<img alt="A plated starter on a floral plate" src="/assets/img/beyond-figure01.webp"/>
+</div>
+<div>
+<div class="kicker">Other private celebrations</div>
+<h2 id="kd-other-title">Same chef, same calm, for all your celebrations</h2>
+<p class="kd-sub">After the confirmation you can use the same set-up for other days with the family.</p>
+<ul class="kd-other-list">
+<li><h3>Nonfirmation</h3><p>A celebration for the young person without a church service, with the same focus on the family.</p></li>
+<li><h3>Birthdays</h3><p>From a milestone birthday to an extra large family party.</p></li>
+<li><h3>Anniversaries and wedding anniversaries</h3><p>Mark the day with a menu made for you.</p></li>
+</ul>
+<a class="btn btn-dark" data-create="" href="https://chefmade.dk/dinings/create">Tell us about your celebration</a>
+</div>
+</div>
+</section>
+
+<section class="section faq" data-feature="faq" hidden="" id="faq">
+<div class="section-inner">
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+<div class="faq-item">
+<button type="button">Can you cook for both children and teenagers?</button>
+<div class="faq-a">Yes. The menu is made for all ages, and the chef can make portions for children and teenagers. Tell us how many children and young people are coming when you send your enquiry.</div>
+</div>
+<div class="faq-item">
+<button type="button">What happens while we are at church?</button>
+<div class="faq-a">The chef arrives and gets ready in your kitchen while the family is at the confirmation service. When you come home with your guests, the food is under way. We agree the exact time based on your schedule <span class="ph" data-placeholder="">[time of the chef's arrival]</span>.</div>
+</div>
+<div class="faq-item">
+<button type="button">When should we book?</button>
+<div class="faq-a">Book as soon as the date at church is set. The weekends in April and May are popular. <span class="ph" data-placeholder="">[Confirm the latest booking time with Konrad]</span></div>
+</div>
+<div class="faq-item">
+<button type="button">What do we need to do as hosts?</button>
+<div class="faq-a">The chef cooks in your kitchen and cleans up afterwards, so you can stay with your guests. <span class="ph" data-placeholder="">[What the host arranges: table setting, drinks, service?]</span></div>
+</div>
+<div class="faq-item">
+<button type="button">Can you take allergies into account?</button>
+<div class="faq-a">Yes. Tell us about allergies and special requests when you send your enquiry, so the chef can plan the menu accordingly.</div>
+</div>
+<div class="faq-item" data-placeholder="">
+<button type="button">What if the number of guests changes?</button>
+<div class="faq-a"><span class="ph">[Answer: rules and deadline for changing the number of guests]</span></div>
+</div>
+<div class="faq-item" data-placeholder="">
+<button type="button">What does it cost?</button>
+<div class="faq-a"><span class="ph">[Answer: price per person for a confirmation]</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="cta-final" id="kontakt">
+<h2>Shall we cook for your confirmation?</h2>
+<p class="lede">Tell us the date, place and number of guests and you are on your way.</p>
+<div class="cta-pair">
+<a class="btn btn-green" data-create="" href="https://chefmade.dk/dinings/create">Send an enquiry</a>
+<a class="cta-secondary" data-feature="webinar" data-placeholder="" hidden="" href="[Webinar link]">Free webinar</a>
+</div>
+<p class="cta-trust"><strong>5.00</strong> (Trustpilot)</p>
+<div class="contact" data-placeholder="">
+
+<div><span class="lab">Phone</span><span class="ph">[Phone]</span></div>
+<div><span class="lab">WhatsApp</span><span class="ph">[WhatsApp]</span></div>
+<div data-feature="email" hidden="">
+<span class="lab">E-mail</span>
+<span class="ph">[E-mail]</span>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+<div class="footer-inner">
+<a aria-label="Chefmade" class="footer-logo" href="https://chefmade.dk" rel="noopener noreferrer" target="_blank">
+<img alt="Chefmade logo" src="/assets/img/logo_white.svg"/>
+</a>
+<div class="footer-cols footer-cols-de">
+<div class="footer-col">
+<h4>Contact</h4>
+<ul>
+<li data-placeholder=""><span class="ph">[Phone]</span></li>
+<li data-placeholder=""><span class="ph">[WhatsApp]</span></li>
+<li data-feature="email" hidden=""><span class="ph">[E-mail]</span></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>For partners</h4>
+<ul>
+<li><a href="https://docs.google.com/forms/d/e/1FAIpQLScXRZvC1jKGJkEIGXaZkec5YWye2v6dZmJaCijT3mylhuf1iw/viewform" rel="noopener noreferrer" target="_blank">Become a Chefmade chef</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Links</h4>
+<ul>
+<li><a href="https://chefmade.dk">Chefmade.dk</a></li>
+<li><a href="https://chefmade.dk/inspiration/konfirmation">Confirmation, inspiration</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-social">
+<a aria-label="Facebook" href="https://www.facebook.com/chefmadeDK" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="24" stroke="none" viewbox="0 0 24 24" width="24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+</a>
+<a aria-label="Instagram" href="https://www.instagram.com/trychefmade/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="24" stroke="none" viewbox="0 0 24 24" width="24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266.057 1.645.069 4.849.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a aria-label="LinkedIn" href="https://www.linkedin.com/company/chefmadedk/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="24" stroke="none" viewbox="0 0 24 24" width="24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+</div>
+<div class="footer-legal">
+<p>© Chefmade ApS <span data-year="">2026</span></p>
+<div class="footer-legal-links">
+
+<a href="https://chefmade.dk/terms">Terms</a>
+<a href="https://chefmade.dk/privacy">Privacy</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.querySelectorAll("[data-year]").forEach(function (el) {
+      el.textContent = String(new Date().getFullYear());
+    });
+  </script>
+<script>
+    (function applyFeatures() {
+      var F = window.FEATURES || {};
+      var hidePh = document.documentElement.classList.contains("hide-placeholders") || !F.stagingPlaceholders;
+      if (hidePh) document.documentElement.classList.add("hide-placeholders");
+      document.querySelectorAll("[data-feature]").forEach(function (el) {
+        var key = (el.getAttribute("data-feature") || "").trim();
+        var on = !!F[key];
+        if (hidePh && el.hasAttribute("data-placeholder")) on = false;
+        el.hidden = !on;
+      });
+      document.querySelectorAll("[data-placeholder]").forEach(function (el) {
+        if (hidePh) el.hidden = true;
+      });
+      Object.keys(F).forEach(function (k) {
+        document.documentElement.classList.toggle("feat-" + k, !!F[k]);
+      });
+      var ein = document.getElementById("einblicke");
+      var einReal = ein && ein.querySelector(".story-card:not([data-placeholder])");
+      if (hidePh && !einReal) document.documentElement.classList.remove("feat-casestudy");
+      if (ein && (hidePh || !F.casestudy) && !einReal) {
+        ein.hidden = true;
+      }
+
+    })();
+  </script>
+<script src="/js/app.js"></script>
+</body>
+</html>

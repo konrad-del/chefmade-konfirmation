@@ -604,7 +604,7 @@ dialog .btn { margin-top: 8px; }
   .hero-visual { margin: 0 -8px 0 auto; }
 }
 
-/* Footer — recreated from chefmade.dk */
+/* Footer, recreated from chefmade.dk */
 .site-footer {
   background: #090909;
   color: #fff;
@@ -1464,7 +1464,7 @@ body.shot-form .checkout {
   .hero-visual.hero-photo { min-height: 280px; }
 }
 
-/* ===== Was ist dabei? — orbit (main pages) ===== */
+/* ===== Was ist dabei?, orbit (main pages) ===== */
 .inkl-orbit { background: var(--cream); }
 .inkl-legend {
   display: flex;

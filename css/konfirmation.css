@@ -131,16 +131,28 @@ html.hide-placeholders .kd-step h3 { padding-top: 9px; }
 .menu-num .ph { color: #8c7029; letter-spacing: 0.08em; }
 .kd-ph-photo { background: #f3ede2; }
 
-/* hero: chef at home, text left on the dark side */
-.hero-c .hero-bg img { object-position: 62% 40%; }
+/* hero: family table with the chef serving (Dec 12 photo). The photo already has a dark
+   falloff on the left where the text sits, so the overlay here is light: a soft left
+   scrim for contrast, plus top/bottom shading for the header and the Trustpilot row.
+   Desktop and tablet: full-bleed, chef stays on the right. Mobile: photo as a banner on
+   top, fading into the page black, text below on solid dark. */
+.hero-c .hero-bg img { object-position: 72% 50%; }
 .hero-c h1 { font-size: clamp(42px, 6.4vw, 80px); }
 .hero-c .lede { max-width: 30em; }
 .hero-c .hero-bg::after {
   background:
-    linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.18) 100%),
-    linear-gradient(180deg, rgba(0,0,0,.4) 0%, transparent 32%, rgba(0,0,0,.5) 100%);
+    linear-gradient(90deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,.2) 38%, rgba(0,0,0,0) 68%),
+    linear-gradient(180deg, rgba(0,0,0,.4) 0%, transparent 20%, transparent 72%, rgba(0,0,0,.4) 100%);
 }
-@media (max-width: 799px) { .hero-c .hero-bg img { object-position: 68% 30%; } }
+@media (max-width: 799px) {
+  .hero-c { background: #111; }
+  .hero-c .hero-bg { bottom: auto; height: 470px; }
+  .hero-c .hero-bg img { object-position: 50% 30%; }
+  .hero-c .hero-bg::after {
+    background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 22%, rgba(17,17,17,0) 52%, rgba(17,17,17,.85) 82%, #111 100%);
+  }
+  .hero-c .hero-copy { padding-top: 360px; }
+}
 
 /* timeline case study: on the live host the chef/family/price cards are hidden,
    so the mosaic and the timeline sit side by side instead of leaving holes. */

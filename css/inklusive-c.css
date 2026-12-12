@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Variant C — editorial “Was ist dabei?” rows (AP 2026 Novelties reference)
+   Variant C, editorial “Was ist dabei?” rows (AP 2026 Novelties reference)
    ========================================================================== */
 
 body.ed-page {
@@ -348,7 +348,7 @@ html.shot-anim #dabei.ed-dabei {
   isolation: isolate;
 }
 
-    /* Concept v2 — scoped. Does not change the live site stylesheets. */
+    /* Concept v2, scoped. Does not change the live site stylesheets. */
     :root {
       --iv2-black: #111111;
       --iv2-gold: #c9a54a;
@@ -425,7 +425,7 @@ html.shot-anim #dabei.ed-dabei {
       object-fit: cover;
       display: block;
       max-width: none;
-      /* Full colour — no grey wash */
+      /* Full colour, no grey wash */
       filter: none;
     }
     .iv2-badge {
@@ -466,7 +466,7 @@ html.shot-anim #dabei.ed-dabei {
       color: #fdfbf7;
     }
 
-    /* Backup plan: warm cream tile, gold line icon — not an empty dark box */
+    /* Backup plan: warm cream tile, gold line icon, not an empty dark box */
     .iv2-card--backup .iv2-card-media {
       background:
         radial-gradient(ellipse at 50% 42%, rgba(0, 104, 56, 0.08), transparent 58%),

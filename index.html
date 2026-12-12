@@ -2,16 +2,12 @@
 <html lang="da">
 <head>
 <!--
-  Chefmade Konfirmation (and private celebrations) landing page.
-  A SEPARATE SITE, copied from the wedding page (chefmade-hochzeit @ 6df0278) and re-themed
-  for konfirmation. Live host: TBD (see LIVE_HOSTNAME in the head script). Not deployed.
-  Do not deploy from this folder without Konrad's review.
-
-  Placeholder blocks are hidden behind window.FEATURES and the data-placeholder live guard
+  Chefmade Konfirmation (and private celebrations) landing page, Danish source (/).
+  The English page (/en/) is generated from this file by build_en.py (i18n/en.json). Do not edit en/index.html by hand.
+  Danish regions only. Placeholder blocks are hidden behind window.FEATURES and the data-placeholder live guard
   (see the inline head script and js/app.js). Brackets must never go public.
-  Danish copy for the shared and DK sections, German chef cards for the DE market.
+  Not deployed. Do not deploy from this folder without Konrad's review.
 
-  TODO (engineering / CTO): decide the host and set LIVE_HOSTNAME below, plus canonical, og:url and og:image.
   TODO (engineering / CTO): confirm the occasion code /dinings/create expects for konfirmation
   (the wedding page sent occasion=WD; this page sends none).
 -->
@@ -20,11 +16,15 @@
   <title>Konfirmation med privat kok | Chefmade</title>
   <meta name="description" content="Konfirmation med privat kok. Kokken laver maden frisk i jeres køkken, mens familien er i kirke. 5,00 (Trustpilot).">
   <link rel="canonical" href="https://konfirmation.chefmade.dk/">
+  <link rel="alternate" hreflang="da" href="https://konfirmation.chefmade.dk/">
+  <link rel="alternate" hreflang="en" href="https://konfirmation.chefmade.dk/en/">
+  <link rel="alternate" hreflang="x-default" href="https://konfirmation.chefmade.dk/">
   <meta property="og:url" content="https://konfirmation.chefmade.dk/">
   <meta property="og:image" content="https://konfirmation.chefmade.dk/assets/img/IMG_9750.webp">
   <meta name="twitter:image" content="https://konfirmation.chefmade.dk/assets/img/IMG_9750.webp">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:title" content="Konfirmation med privat kok | Chefmade">
   <meta property="og:description" content="Konfirmation med privat kok. Kokken laver maden frisk i jeres køkken, mens familien er i kirke. 5,00 (Trustpilot).">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,6 +38,8 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/inklusive-c.css">
   <link rel="stylesheet" href="css/feedback-dec1.css">
+  <link rel="preload" as="image" href="assets/img/hero-konfirmation.webp" media="(min-width: 800px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-konfirmation-mobile.webp" media="(max-width: 799px)" fetchpriority="high">
   <link rel="stylesheet" href="css/konfirmation.css">
   <script>
     // Source of truth for optional blocks. js/app.js reads the same object.
@@ -47,13 +49,8 @@
     // FEATURES.faq is on: the FAQ answers come from the research or are generic; unknowns are [placeholders].
     // FEATURES.webinar stays off until a real webinar URL exists.
     // FEATURES.regionchefs is on; placeholder chef cards stay hidden on live.
-    /* window.MARKET picks which market-specific blocks show: "all" (default,
-       everything on one page), "dk" or "de". Blocks and region pills carry
-       data-market="dk"|"de"; with a market set, the other market's blocks are
-       hidden by CSS before first paint. Later this will come from the hostname
-       (chefmade.dk -> dk; chefmade.de -> de). It stays
-       "all" for now. ?market=dk|de is a test hook. */
-    window.MARKET = "all";
+    /* Danish market only: the German regions were removed (Dec 12). */
+    window.MARKET = "dk";
     window.FEATURES = {
       reviews: true,
       pricing: false,
@@ -64,7 +61,7 @@
       regionchefs: true,
       webinar: false,
       email: false,
-      langtoggle: false,
+      langtoggle: true,
       stagingPlaceholders: true
     };
     (function () {
@@ -81,8 +78,6 @@
         if (live || !window.FEATURES.stagingPlaceholders) {
           document.documentElement.classList.add("hide-placeholders");
         }
-        var qm = q.get("market");
-        if (qm === "dk" || qm === "de" || qm === "all") window.MARKET = qm;
         document.documentElement.setAttribute("data-market-mode", window.MARKET);
         var shot = q.get("shot");
         if (shot !== null) document.documentElement.classList.add("shot");
@@ -117,11 +112,6 @@
     html.hide-placeholders #region-chefs:not(:has(.region-chef-card:not([data-placeholder]))) {
       display: none !important;
     }
-    html[data-market-mode="all"] .de-stub,
-    html[data-market-mode="dk"] .de-stub { display: none !important; }
-    /* Market switch (window.MARKET, set above): hide the other market's blocks. */
-    html[data-market-mode="dk"] [data-market="de"],
-    html[data-market-mode="de"] [data-market="dk"] { display: none !important; }
   </style>
 
 </head>
@@ -132,13 +122,10 @@
         <img src="assets/img/logo_white.svg" alt="chefmade">
       </a>
     </div>
-    <nav class="lang-switch" data-feature="langtoggle" hidden aria-label="Language">
-      <!-- TODO: DE and DA are placeholders only. Do not wire a real translation until copy is signed off. The old wedding strings in js/app.js (I18N) are dead code. -->
-      <a href="#" data-lang="en" class="is-active" aria-current="true">EN</a>
+    <nav class="lang-switch" data-feature="langtoggle" hidden aria-label="Sprog">
+      <a href="/" hreflang="da" lang="da" title="Dansk" class="is-active" aria-current="page">DA</a>
       <span class="lang-sep" aria-hidden="true">|</span>
-      <a href="#" data-lang="de" aria-disabled="true" tabindex="-1" title="Coming soon">DE</a>
-      <span class="lang-sep" aria-hidden="true">|</span>
-      <a href="#" data-lang="da" aria-disabled="true" tabindex="-1" title="Coming soon">DA</a>
+      <a href="/en/" hreflang="en" lang="en" title="English">EN</a>
     </nav>
   </header>
 
@@ -146,7 +133,10 @@
   <div class="hero-stack">
   <section class="hero-c" id="top">
     <div class="hero-bg">
-      <img src="assets/img/IMG_9750.webp" alt="En kok forbereder maden i et privat køkken, mens gæster sidder ved bordet bagved">
+      <picture>
+        <source media="(max-width: 799px)" srcset="assets/img/hero-konfirmation-mobile.webp">
+        <img src="assets/img/hero-konfirmation.webp" width="2000" height="1125" fetchpriority="high" alt="En kok serverer anrettede retter for en familie ved et langt træbord">
+      </picture>
     </div>
     <div class="hero-copy">
       <div class="magazine-kicker">Konfirmation · Chefmade</div>
@@ -205,7 +195,7 @@
               <blockquote><p>We wanted a private villa dinner, not a banquet hall. Chefmade planned the menu and the timing with our planner.</p></blockquote>
               <figcaption>
                 <span>Sophie &amp; Lukas</span>
-                <span class="review-card-meta">Hamburg</span>
+                <span class="review-card-meta">Jutland</span>
               </figcaption>
             </figure>
             <figure class="review-card" data-placeholder tabindex="0">
@@ -256,7 +246,7 @@
               <blockquote><p>We wanted a private villa dinner, not a banquet hall. Chefmade planned the menu and the timing with our planner.</p></blockquote>
               <figcaption>
                 <span>Sophie &amp; Lukas</span>
-                <span class="review-card-meta">Hamburg</span>
+                <span class="review-card-meta">Jutland</span>
               </figcaption>
             </figure>
             <figure class="review-card" data-placeholder tabindex="0">
@@ -306,10 +296,9 @@
 
 
 <!-- PLACEHOLDER: wedding chefs/menus, replace with konfirmation picks.
-     Chef data (Danish menus from Konrad's Dec 4 brief, German chefs from chefmade.de/private-dining/<region>) is
-     Real chef cards and region pills show on the live host. The stand-in banner,
-     Mikkel (no menu/images yet), and [Pris pr. person] / [Preis pro Person] stay data-placeholder.
-     See WEDDING_REGIONS in js/app.js. -->
+     Chef data (Danish menus from Konrad's Dec 4 brief) is real. Chef cards and region pills show on the live host.
+     The stand-in banner, Mikkel (no menu/images yet) and [Pris pr. person] stay data-placeholder.
+     Danish regions only. See WEDDING_REGIONS in js/app.js. -->
   <section class="region-chefs" id="region-chefs" data-feature="regionchefs" hidden aria-labelledby="region-chefs-title">
     <div class="region-chefs-inner">
       <div class="region-chefs-head">
@@ -801,9 +790,6 @@
         </article>
       </div>
     </div>
-  </section>
-  <section class="section de-stub" data-market="de" data-placeholder hidden>
-    <div class="section-inner"><p class="ph">[DE: Ablauf des Festtags (Kommunion / Konfirmation / Familienfeier)]</p></div>
   </section>
 
   <div class="cta-mid" id="cta-casestudy" data-market="dk">
