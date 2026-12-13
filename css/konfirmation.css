@@ -166,3 +166,6 @@ html.hide-placeholders .kd-step h3 { padding-top: 9px; }
 
 html.hide-placeholders .footer-col:not(:has(li:not([data-placeholder]):not([hidden]))) { display: none; }
 html.hide-placeholders .menu-num .ph { display: none; }
+
+/* Real reviews: keep the paragraph break inside a review (Helle, sheet row 5). */
+.review-card blockquote p + p { margin-top: 0.7em; }
