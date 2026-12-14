@@ -962,6 +962,64 @@
           price: "[Pris]"
         }
       ]
+    },
+    {
+      id: "aalborg",
+      market: "dk",
+      name: "Aalborg & Nordjylland",
+      aliases: ["nordjylland", "north-jutland"],
+      /* Aalborg (Dec 14): same verified chefs, menus and photos as region "aalborg" in
+         chefmade-wedding-split (src/js/app.js), taken from the three chefs under
+         "Udvalgte kokke & eksempler på menuer i Aalborg & Nordjylland" on
+         https://chefmade.dk/private-dining/aalborg-north-jutland. Menus verbatim (Danish,
+         also on /en/). The prices are wedding prices: kept in the data, never rendered. */
+      chefs: [
+        {
+          name: "Sæson (Tobias Vasant)",
+          avatar: CHEF_IMG + "tobias-avatar.webp",
+          big: CHEF_IMG + "tobias-big.webp",
+          bigPos: "40% 50%",
+          alt: "En kok i grå skjorte og sort forklæde arbejder ved køkkenbordet",
+          menuName: "Lille Sæson 4 serveringer",
+          courses: [
+            ["1. Servering: Snacks - Hapsere", "7 forskellinge snacks, bestående af sprødt og blødt i variation på fisk, kød og grønt, sammensat ud fra sæsonen."],
+            ["2. Servering: Suppe", "Smagsfuld suppe med årstiden grøntsager og frisk fangst fra Standby."],
+            ["3. Servering: Hovedret", "Protein sammensat med sæsonens grøntsager og kokkehåndværk, hertil en sauce som smager."],
+            ["4. Servering: Dessert", "Blødt, sprødt, sødt og syrligt, til en god afslutning."]
+          ],
+          price: "695 kr. pr. person"
+        },
+        {
+          name: "Oliver Bendi",
+          avatar: CHEF_IMG + "oliver-avatar.webp",
+          big: CHEF_IMG + "oliver-big.webp",
+          bigPos: "50% 50%",
+          alt: "En anrettet ret med en mørk rund midte, urter og spiselige blomster",
+          menuName: "3 Retters",
+          courses: [
+            ["Forret", "Mosaik af torsk med musling blanquette sauce / Serveres med surdejsbrød med pisket smør"],
+            ["Hovedret", "Langtids stegt økologisk spidsbryst serveret med egen sky / Nye danske kartofler kogt med løvstikke, også vendt i smør og persille. / Grillet spæde nye grøntsager / Grønt salat med mormordressing, crudite & chips"],
+            ["Dessert", "Nye danske økologiske Jordbær serveret med dobbeltfløde & hyldeblomst."]
+          ],
+          price: "685 kr. pr. person"
+        },
+        {
+          name: "Mark B",
+          avatar: CHEF_IMG + "mark-avatar.webp",
+          big: CHEF_IMG + "mark-big.webp",
+          bigPos: "50% 30%",
+          alt: "Kokken Mark anretter retter til en stor middag",
+          menuName: "Den Gode Aften",
+          courses: [
+            ["2 SNAKS", "Karamelliseret Løgtærte med Gammel Knas / Krustade med Pancetta, Porre og Fed Creme Fraiche"],
+            ["FORRET", "Bagt Kullerfilet med Sauté af Sommergrønt, Honningkoral og Gulerods Beurre Blanc"],
+            ["MELLEMRET", "Kylling Ballotine med Majs, Urter og Blanquette Sauce"],
+            ["HOVEDRET", "Dyrbar Tungris med Æble, Gulerod og Five Spice"],
+            ["DESSERT", "Karamelliseret Ananas, Kraftig Vaniljeis, Passionsfrugt og Ananassalvie"]
+          ],
+          price: "798 kr. pr. person"
+        }
+      ]
     }
   ];
   window.WEDDING_REGIONS = WEDDING_REGIONS;
@@ -978,11 +1036,16 @@
     return WEDDING_REGIONS[0] || null;
   }
 
+  /* A region can also answer to aliases (aalborg: ?region=nordjylland and
+     ?region=north-jutland), same as the wedding build. The pill id and the
+     ?region= written on click stay the canonical id (aalborg). */
   function regionById(id) {
     if (!id) return null;
     var key = String(id).toLowerCase();
     for (var i = 0; i < WEDDING_REGIONS.length; i++) {
-      if (WEDDING_REGIONS[i].id === key && inMarket(WEDDING_REGIONS[i])) return WEDDING_REGIONS[i];
+      var region = WEDDING_REGIONS[i];
+      var aliases = region.aliases || [];
+      if ((region.id === key || aliases.indexOf(key) !== -1) && inMarket(region)) return region;
     }
     return null;
   }
@@ -1114,6 +1177,18 @@
       panels.appendChild(panel);
     });
 
+    /* Mobile: if the pill row scrolls horizontally, centre the selected pill
+       inside it by setting the row's scrollLeft. Never uses scrollIntoView,
+       so the page itself does not move vertically. Same fix as the wedding build. */
+    function scrollPillIntoRow(pill) {
+      var row = pill.closest(".region-pill-row") || pill.parentElement;
+      if (!row || row.scrollWidth <= row.clientWidth + 1) return;
+      var rr = row.getBoundingClientRect();
+      var pr = pill.getBoundingClientRect();
+      var target = row.scrollLeft + (pr.left - rr.left) - (row.clientWidth - pr.width) / 2;
+      row.scrollLeft = Math.max(0, Math.min(target, row.scrollWidth - row.clientWidth));
+    }
+
     function selectRegion(id, opts) {
       opts = opts || {};
       var region = regionById(id) || firstRegionInMarket();
@@ -1126,6 +1201,7 @@
           pill.classList.toggle("is-active", on);
           pill.setAttribute("aria-selected", on ? "true" : "false");
           pill.tabIndex = on ? 0 : -1;
+          if (on) scrollPillIntoRow(pill);
         }
         if (panel) {
           panel.classList.toggle("is-active", on);

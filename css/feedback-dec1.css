@@ -648,3 +648,11 @@ html.shot .story-card {
   .addon-row-name { font-size: 15px; }
   .addon-panel-inner p { padding-left: 40px; }
 }
+
+/* Aalborg (Dec 14): a region with three chef cards fits three across on desktop, as on the wedding page */
+@media (min-width: 1000px) {
+  .region-track:has(> .region-chef-card:nth-child(3)) .region-chef-card {
+    flex: 0 1 calc(33.333% - 14px);
+    max-width: calc(33.333% - 14px);
+  }
+}
